@@ -856,7 +856,6 @@ a.stat-row:hover .stat-name { color: var(--navy); text-decoration: underline; }
 }
 
 /* 速報（assets/js/live.js）。スマホのゲームシート入力から届いた、結果確定前のスコアと得点経過 */
-.badge.badge--live { border-color: var(--accent); color: var(--accent); }
 .game-card.is-live .game-score, .match-board.is-live .match-score { color: var(--accent); }
 .live-goals:empty { display: none; }
 .live-goals { margin-top: 48px; border: 1px solid var(--line); padding: 18px 20px; background: var(--white); }
