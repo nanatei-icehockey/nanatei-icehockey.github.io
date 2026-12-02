@@ -208,7 +208,11 @@ table.data tbody tr:hover { background: var(--off-white); }
 .team-cell { display: flex; align-items: center; gap: 12px; }
 .team-chip { width: 4px; height: 26px; flex: none; }
 .team-logo-sm { width: 32px; height: 32px; object-fit: contain; flex: none; }
-@media (max-width: 480px) { .team-logo-sm { width: 26px; height: 26px; } }
+@media (max-width: 480px) {
+  .team-logo-sm { width: 26px; height: 26px; }
+  .game-team { gap: 6px; }
+  .game-teams { gap: 10px; }
+}
 .team-name { font-weight: 700; }
 .num-strong { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 16px; }
 .muted { color: var(--ink-weak); }
@@ -229,7 +233,7 @@ table.data tbody tr:hover { background: var(--off-white); }
 .game-time { font-size: 12px; color: var(--ink-weak); letter-spacing: 0.06em; }
 
 .game-teams { display: flex; align-items: center; justify-content: center; gap: 20px; }
-.game-team { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; }
+.game-team { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; white-space: nowrap; }
 .game-team .name-short { display: none; }
 @media (max-width: 480px) {
   .game-team .name-full { display: none; }
