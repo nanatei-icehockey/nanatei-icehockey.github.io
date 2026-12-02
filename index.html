@@ -8,14 +8,33 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
-<meta name="description" content="第73回 七大戦（全国七大学総合体育大会）アイスホッケー競技の公式サイト。2026年12月6日〜13日、Asue大阪プール。日程・結果・順位表・個人成績・全選手紹介。">
+<link rel="canonical" href="https://nanatei-icehockey.github.io/">
+<meta name="description" content="第73回 七大戦（七帝戦・全国七大学総合体育大会）アイスホッケー競技の公式サイト。2026年12月6日〜13日、Asue大阪プール。日程・結果・順位表・個人成績・全選手紹介。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="第73回 七大戦 アイスホッケー">
 <meta property="og:title" content="第73回 七大戦 アイスホッケー">
-<meta property="og:description" content="第73回 七大戦（全国七大学総合体育大会）アイスホッケー競技の公式サイト。2026年12月6日〜13日、Asue大阪プール。日程・結果・順位表・個人成績・全選手紹介。">
+<meta property="og:description" content="第73回 七大戦（七帝戦・全国七大学総合体育大会）アイスホッケー競技の公式サイト。2026年12月6日〜13日、Asue大阪プール。日程・結果・順位表・個人成績・全選手紹介。">
 <meta property="og:url" content="https://nanatei-icehockey.github.io/">
 <meta property="og:image" content="https://nanatei-icehockey.github.io/assets/photos/site/hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SportsEvent",
+  "name": "第73回 七大戦 アイスホッケー競技",
+  "alternateName": ["七大戦 アイスホッケー", "七帝戦 アイスホッケー", "全国七大学総合体育大会 アイスホッケー"],
+  "sport": "Ice Hockey",
+  "startDate": "2026-12-06",
+  "endDate": "2026-12-13",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {"@type": "Place", "name": "Asue大阪プール",
+               "address": {"@type": "PostalAddress", "addressRegion": "大阪府", "addressCountry": "JP"}},
+  "url": "https://nanatei-icehockey.github.io/",
+  "image": "https://nanatei-icehockey.github.io/assets/photos/site/hero.jpg",
+  "description": "北海道大学・東北大学・東京大学・名古屋大学・京都大学・大阪大学・九州大学の7大学による総当たりリーグ戦。"
+}
+</script>
 </head>
 <body>
 
@@ -42,6 +61,37 @@
 </header>
 
 <section class="hero">
+  <!-- 7大学から1枚ずつ。6秒ごとにズームしながら切り替わる（下のスクリプト）。スクリプトが動かなくても1枚目は出る -->
+  <div class="hero-slides" aria-hidden="true">
+    <span class="is-active" style="background-image:url(assets/photos/site/hero/01.jpg)" data-credit="大阪大学"></span>
+    <span style="background-image:url(assets/photos/site/hero/02.jpg)" data-credit="東京大学"></span>
+    <span style="background-image:url(assets/photos/site/hero/03.jpg)" data-credit="北海道大学"></span>
+    <span style="background-image:url(assets/photos/site/hero/04.jpg)" data-credit="九州大学"></span>
+    <span style="background-image:url(assets/photos/site/hero/05.jpg)" data-credit="京都大学"></span>
+    <span style="background-image:url(assets/photos/site/hero/06.jpg)" data-credit="東北大学"></span>
+    <span style="background-image:url(assets/photos/site/hero/07.jpg)" data-credit="名古屋大学"></span>
+  </div>
+  <div class="hero-progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="hero-credit en" aria-hidden="true">PHOTO <span>大阪大学</span></p>
+  <script>
+  (function () {
+    var hero = document.currentScript.closest('.hero');
+    var slides = hero.querySelectorAll('.hero-slides span');
+    var bars = hero.querySelectorAll('.hero-progress i');
+    var credit = hero.querySelector('.hero-credit span');
+    var i = 0;
+    function show(n) {
+      slides[i].classList.remove('is-active'); bars[i].classList.remove('is-active');
+      i = n % slides.length;
+      // 付け直すことでズームのアニメーションを最初からやり直す
+      void slides[i].offsetWidth;
+      slides[i].classList.add('is-active'); bars[i].classList.add('is-active');
+      credit.textContent = slides[i].dataset.credit;
+    }
+    bars[0].classList.add('is-active');
+    setInterval(function () { if (!document.hidden) show(i + 1); }, 6000);
+  })();
+  </script>
   <div class="container">
     <p class="hero-edition en">73<span>rd</span></p>
     <h1 class="hero-title">七大戦 アイスホッケー競技</h1>
@@ -56,7 +106,7 @@
       </div>
       <div>
         <dt class="en">BROADCAST</dt>
-        <dd>GAORA SPORTS 全国放送</dd>
+        <dd>オールスター戦を GAORA SPORTS で配信</dd>
       </div>
       <div>
         <dt class="en">TEAMS</dt>
@@ -96,13 +146,13 @@
           <p class="jp-title">大会について</p>
         </div>
         <p>
-          七大戦は、北海道大学・東北大学・東京大学・名古屋大学・京都大学・大阪大学・九州大学の
+          七大戦（七帝戦）は、北海道大学・東北大学・東京大学・名古屋大学・京都大学・大阪大学・九州大学の
           7大学が競う総合体育大会です。第73回のアイスホッケー競技は、7大学による総当たりリーグ戦
           21試合で優勝を争います。
         </p>
         <p style="margin-top:1.2em;">
           最終日には、各大学から選ばれたメンバーによるオールスターマッチを実施。
-          全試合の模様は GAORA SPORTS で全国に放送されます。
+          オールスターマッチの模様は GAORA SPORTS で配信されます。
         </p>
         <div style="margin-top:32px;">
           <a href="about.html" class="btn">大会概要をみる</a>

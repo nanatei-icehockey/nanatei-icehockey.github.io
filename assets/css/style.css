@@ -92,7 +92,40 @@ a { color: inherit; text-decoration: none; }
   position: relative; color: var(--white);
   min-height: 620px; display: flex; align-items: flex-end;
   overflow: hidden;
-  background: var(--navy-deep) url("../photos/site/hero.jpg") center 30% / cover no-repeat;
+  background: var(--navy-deep);
+}
+/* トップのスライド。重ねておいて、表示中の1枚だけ不透明にしてゆっくりズームさせる */
+.hero-slides { position: absolute; inset: 0; }
+.hero-slides span {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center 35%;
+  opacity: 0; transition: opacity 1.6s ease;
+  transform: scale(1.02);
+}
+.hero-slides span.is-active { opacity: 1; animation: hero-zoom 7.6s ease-out forwards; }
+@keyframes hero-zoom { from { transform: scale(1.02); } to { transform: scale(1.14); } }
+.hero-progress {
+  position: absolute; z-index: 2; right: var(--gutter); top: 28px;
+  display: flex; gap: 6px;
+}
+.hero-progress i { display: block; width: 22px; height: 3px; background: rgba(255,255,255,0.28); overflow: hidden; }
+.hero-progress i.is-active::after {
+  content: ""; display: block; height: 100%; background: var(--gold);
+  animation: hero-bar 6s linear forwards;
+}
+@keyframes hero-bar { from { width: 0; } to { width: 100%; } }
+.hero-credit {
+  position: absolute; z-index: 2; right: var(--gutter); bottom: 22px;
+  font-size: 10px; letter-spacing: 0.2em; color: rgba(255,255,255,0.55);
+}
+.hero-credit span { font-family: "Noto Sans JP", sans-serif; letter-spacing: 0.08em; margin-left: 6px; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-slides span.is-active { animation: none; }
+  .hero-slides span { transition: none; }
+}
+@media (max-width: 600px) {
+  .hero-credit { bottom: 12px; }
+  .hero-progress { top: 16px; }
 }
 .hero::after {
   /* 写真の上に敷くネイビーのベール。文字を読ませつつ写真を活かす */

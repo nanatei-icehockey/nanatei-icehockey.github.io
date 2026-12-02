@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nanatei-icehockey.github.io/sitemap.xml
