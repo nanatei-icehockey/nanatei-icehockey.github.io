@@ -23,6 +23,14 @@
   // 試合当日（日本時間0時）より前に送られた内容は、大会前の試し入力なので出さない
   // ただし URL に ?livetest=1 を付けて開いたときは、運営の確認用に試し入力も出す（その人の画面だけ）
   var TEST = /[?&]livetest=1/.test(location.search);
+  if (TEST) {
+    // 確認用モードのまま試合ページなどへ移れるよう、サイト内のリンクにも付けて回る
+    document.querySelectorAll('a[href$=".html"], a[href*=".html#"]').forEach(function (a) {
+      var h = a.getAttribute("href");
+      if (/^https?:/.test(h) || h.indexOf("livetest=1") >= 0) return;
+      a.setAttribute("href", h.replace(/\.html/, ".html?livetest=1"));
+    });
+  }
   var fresh = function (el, g) {
     if (TEST) return true;
     var d = el.getAttribute("data-date");
