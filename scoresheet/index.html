@@ -100,9 +100,13 @@ nav.tabs button.on { color: var(--navy); font-weight: 700; box-shadow: inset 0 3
 .gs .meta td { height: 15px; }
 .gs .meta th { width: 44px; }
 .gs .body { display: grid; grid-template-columns: 1fr 236px; gap: 6px; flex: 1; margin-top: 5px; }
-.gs .team-hd { display: flex; justify-content: space-between; font-weight: 700; font-size: 10px; border: .7px solid #000; border-bottom: 0; padding: 2px 4px; background: #f4f4f4; }
-.gs .tri { display: grid; grid-template-columns: 182px 120px 1fr; gap: 0; }
-.gs .tri table + table { border-left: 0; }
+.gs table.team { border: 1.2px solid #000; }
+.gs table.team tr.grp th { font-size: 10.5px; font-weight: 700; height: 17px; background: #d9d9d9; }
+.gs table.team tr.grp th.tname { text-align: left; font-weight: 400; background: #fff; }
+.gs table.team .gl { border-left: 1.2px solid #000; }
+/* 原紙と同じく、記入欄の行の区切りは点線 */
+.gs table.team tr:nth-child(n+3) td { border-top: .7px dotted #555; border-bottom: .7px dotted #555; }
+.gs table.team tr:last-child td { border-bottom: .7px solid #000; }
 .gs .side h4 { font-size: 9px; font-weight: 700; background: #e9e9e9; border: .7px solid #000; border-bottom: 0; padding: 1px 4px; margin-top: 5px; }
 .gs .side h4:first-child { margin-top: 0; }
 .gs .side td { height: 13px; }
@@ -788,21 +792,22 @@ function sheetHTML() {
     const goals = sorted(S.goals.filter(g => g.team === team));
     const pens = sorted(S.pens.filter(x => x.team === team));
     const N = 31;   // A4 1枚に両チームが収まる行数
-    return `<div class="team-hd"><span>${label}　${esc(S[team].name)}</span><span>Goals ${sc[team]}</span></div>
-      <div class="tri">
-        <table><colgroup><col style="width:22px"><col><col style="width:22px"></colgroup>
-          <tr><th>No.</th><th>Family and Given Name (+BP+C/A)</th><th>Pos</th></tr>
-          ${rows(N, k => { const p = r[k]; return `<tr><td class="c">${p ? esc(p.no) : ""}</td><td>${p ? esc(p.name) + (p.ca ? ` (${p.ca})` : "") : ""}</td><td class="c">${p ? esc(p.pos) : ""}</td></tr>`; })}
-        </table>
-        <table><colgroup><col style="width:16px"><col style="width:32px"><col><col><col></colgroup>
-          <tr><th>#</th><th>Time</th><th>G</th><th>A1</th><th>A2</th></tr>
-          ${rows(N, k => { const g = goals[k]; return `<tr><td class="c">${g ? k + 1 : ""}</td><td class="c">${g ? esc(sheetTime(g)) : ""}</td><td class="c">${g ? esc(g.g) : ""}</td><td class="c">${g ? esc(g.a1) : ""}</td><td class="c">${g ? esc(g.a2) : ""}</td></tr>`; })}
-        </table>
-        <table><colgroup><col style="width:32px"><col style="width:24px"><col style="width:24px"><col></colgroup>
-          <tr><th>Time</th><th>No.</th><th>Min</th><th>Offence</th></tr>
-          ${rows(N, k => { const x = pens[k]; return `<tr><td class="c">${x ? esc(sheetTime(x)) : ""}</td><td class="c">${x ? esc(x.no) : ""}</td><td class="c">${x ? esc(x.min) : ""}</td><td>${x ? esc(x.off) : ""}</td></tr>`; })}
-        </table>
-      </div>`;
+    // 原紙と同じく、1つの表に「選手」「Goals」「Penalties」を横に並べ、見出しを2段にする
+    const td = (v, cls = "c") => `<td class="${cls}">${v}</td>`;
+    const body = rows(N, k => {
+      const p = r[k], g = goals[k], x = pens[k];
+      return `<tr>${td(p ? esc(p.no) : "")}${td(p ? esc(p.name) + (p.ca ? ` (${p.ca})` : "") : "", "")}${td(p ? esc(p.pos) : "")}`
+        + `${td(g ? k + 1 : "", "c gl")}${td(g ? esc(sheetTime(g)) : "")}${td(g ? esc(g.g) : "")}${td(g ? esc(g.a1) : "")}${td(g ? esc(g.a2) : "")}`
+        + `${td(x ? esc(sheetTime(x)) : "", "c gl")}${td(x ? esc(x.no) : "")}${td(x ? esc(x.min) : "")}${td(x ? esc(x.off) : "", "")}</tr>`;
+    });
+    return `<table class="team">
+        <colgroup><col style="width:22px"><col><col style="width:22px">
+          <col style="width:15px"><col style="width:32px"><col style="width:20px"><col style="width:20px"><col style="width:20px">
+          <col style="width:32px"><col style="width:22px"><col style="width:22px"><col style="width:58px"></colgroup>
+        <tr class="grp"><th colspan="3" class="tname">${label}　<b>${esc(S[team].name)}</b></th><th colspan="5" class="gl">Goals</th><th colspan="4" class="gl">Penalties</th></tr>
+        <tr><th>No.</th><th>Family and Given Name (+BP+C/A)</th><th>Pos</th><th class="gl">#</th><th>Time</th><th>G</th><th>A1</th><th>A2</th><th class="gl">Time</th><th>No.</th><th>Min</th><th>Offence</th></tr>
+        ${body}
+      </table>`;
   };
   const per = (arr) => arr.map(v => `<td class="c">${v}</td>`).join("");
   const sum = arr => arr.reduce((a, b) => a + b, 0);
