@@ -17,6 +17,11 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   };
+  // 試合当日（日本時間0時）より前に送られた内容は、大会前の試し入力なので出さない
+  var fresh = function (el, g) {
+    var d = el.getAttribute("data-date");
+    return !d || !g.updated || new Date(g.updated) >= new Date(d + "T00:00:00+09:00");
+  };
   var label = function (g) { return g.status === "done" ? "速報 試合終了" : "LIVE " + (g.period ? g.period + "P" : ""); };
 
   function paintCard(el, g) {
@@ -58,11 +63,11 @@
         var games = (data && data.games) || {};
         cards.forEach(function (el) {
           var g = games[el.getAttribute("data-game")];
-          if (g && g.score) paintCard(el, g);
+          if (g && g.score && fresh(el, g)) paintCard(el, g);
         });
         boxes.forEach(function (box) {
           var g = games[box.getAttribute("data-live-goals")];
-          if (g && g.score) paintGoals(box, g);
+          if (g && g.score && fresh(box, g)) paintGoals(box, g);
         });
       })
       .catch(function () { /* 電波が悪いときは次の回に任せる */ });
