@@ -86,7 +86,9 @@
       // 付け直すことでズームのアニメーションを最初からやり直す
       void slides[i].offsetWidth;
       slides[i].classList.add('is-active'); bars[i].classList.add('is-active');
-      credit.textContent = slides[i].dataset.credit;
+      // 大学名は写真が入れ替わりきる頃（フェードの途中）に変える
+      var name = slides[i].dataset.credit;
+      setTimeout(function () { credit.textContent = name; }, 800);
     }
     bars[0].classList.add('is-active');
     setInterval(function () { if (!document.hidden) show(i + 1); }, 6000);
