@@ -207,6 +207,8 @@ table.data tbody tr:hover { background: var(--off-white); }
 }
 .team-cell { display: flex; align-items: center; gap: 12px; }
 .team-chip { width: 4px; height: 26px; flex: none; }
+.team-logo-sm { width: 32px; height: 32px; object-fit: contain; flex: none; }
+@media (max-width: 480px) { .team-logo-sm { width: 26px; height: 26px; } }
 .team-name { font-weight: 700; }
 .num-strong { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 16px; }
 .muted { color: var(--ink-weak); }
