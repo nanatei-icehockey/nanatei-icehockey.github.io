@@ -720,9 +720,9 @@ function finishHTML() {
     <div class="card"><h2>確認 <small>${probs.length ? probs.length + "件" : "問題なし"}</small></h2>
       ${probs.length ? `<ul class="list">${probs.map(p => `<li class="warn">${esc(p)}</li>`).join("")}</ul>` : `<p class="note">入力内容に矛盾はありません。</p>`}</div>
     <div class="card"><h2>完了してPDFを作る</h2>
-      <p class="note">「完了」を押すと、公式ゲームシート（A4）のPDFと、サイト反映用の結果データを保存します。結果データは大会本部（杉本）に送ってください。</p>
+      <p class="note">「完了」を押すと、結果をサイトに送り、公式ゲームシート（A4）のPDFを保存します。</p>
       <button class="btn gold wide" id="done" style="margin-top:10px">完了してPDFを保存</button>
-      <div class="row" style="margin-top:8px"><button class="btn grow" id="pdf">PDFだけ作る</button><button class="btn grow" id="json">結果データだけ保存</button></div>
+      <div class="row" style="margin-top:8px"><button class="btn grow" id="pdf">PDFだけ作る</button><button class="btn grow" id="json">結果データの控えを保存</button></div>
       <button class="btn wide" id="copy" style="margin-top:8px">結果をコピー（LINEで送る用）</button>
       <button class="btn wide" id="print" style="margin-top:8px">印刷画面で開く（PDFがうまく作れないとき）</button></div>
     <button class="btn danger wide" id="reset" style="margin-top:6px">この試合の入力を全部消す</button>`;
@@ -767,8 +767,10 @@ function bindFinish() {
   $("#done").onclick = async () => {
     const probs = problems().filter(p => !p.startsWith("試合情報"));
     if (probs.length && !confirm(`確認事項が ${probs.length} 件あります。このまま完了しますか？`)) return;
-    S.status = "done"; persist(); header();
-    await makePDF(); saveJSON(); render();
+    // 結果は受け取り役へすぐ送る。保存するファイルは PDF の1つだけにする
+    // （iPhone では2つ続けて保存すると、後のファイルが PDF の表示を上書きしてしまう）
+    S.status = "done"; persist(); clearTimeout(SYNC.timer); flushSync(); header();
+    await makePDF(); render();
   };
   $("#pdf").onclick = () => makePDF();
   $("#json").onclick = () => saveJSON();
@@ -791,7 +793,7 @@ function sheetHTML() {
     const r = dressed(team).slice().sort((a, b) => (a.pos === "GK" ? -1 : 0) - (b.pos === "GK" ? -1 : 0) || (+a.no || 999) - (+b.no || 999));
     const goals = sorted(S.goals.filter(g => g.team === team));
     const pens = sorted(S.pens.filter(x => x.team === team));
-    const N = 31;   // A4 1枚に両チームが収まる行数
+    const N = 35;   // A4 1枚に両チームが収まる行数
     // 原紙と同じく、1つの表に「選手」「Goals」「Penalties」を横に並べ、見出しを2段にする
     const td = (v, cls = "c") => `<td class="${cls}">${v}</td>`;
     const body = rows(N, k => {
