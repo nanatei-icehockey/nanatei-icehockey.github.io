@@ -1,0 +1,811 @@
+@charset "UTF-8";
+/* 第73回 七大戦 アイスホッケー — デザインシステム
+   白基調 / ネイビー基調色 / 英字 Montserrat + 和文 Noto Sans JP
+   （スターズ神戸の公式サイトの構成を参考にした配色・見出しパターン） */
+
+:root {
+  /* 面 */
+  --white: #ffffff;
+  --off-white: #f7f7f5;      /* セクションを交互に敷き分ける微妙なオフホワイト */
+  --line: #e6e6e3;           /* 罫線 */
+  --line-strong: #cfcfca;
+
+  /* 文字 */
+  --ink: #14171f;            /* 本文 */
+  --ink-mid: #5a606e;        /* 補足 */
+  --ink-weak: #9aa0ad;       /* ラベル */
+
+  /* 基調色 */
+  --navy: #1b2a4a;
+  --navy-deep: #121d34;
+  --accent: #c8102e;         /* 開催中・重要な情報だけに使う */
+  --gold: #a28f54;
+
+  /* 余白とリズム */
+  --gutter: 24px;
+  --max: 1180px;
+  --section-y: 96px;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Noto Sans JP", "BIZ UDPGothic", -apple-system, sans-serif;
+  background: var(--white);
+  color: var(--ink);
+  line-height: 1.8;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+
+.container { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+
+/* 英字はすべて Montserrat。字間を広めに取ると引き締まる */
+.en {
+  font-family: "Montserrat", sans-serif;
+  letter-spacing: 0.08em;
+  font-feature-settings: "palt";
+}
+
+/* ------------------------------------------------------------ ヘッダー */
+
+.site-header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header .inner {
+  max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter);
+  height: 72px; display: flex; align-items: center; justify-content: space-between;
+}
+
+.brand { display: flex; align-items: baseline; gap: 10px; }
+.brand-mark {
+  font-family: "Montserrat", sans-serif; font-weight: 700;
+  font-size: 19px; letter-spacing: 0.1em; color: var(--navy);
+}
+.brand-sub { font-size: 11px; color: var(--ink-weak); letter-spacing: 0.08em; }
+
+.site-nav ul { display: flex; gap: 30px; list-style: none; }
+.site-nav a {
+  font-family: "Montserrat", sans-serif;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.14em;
+  color: var(--ink-mid); padding: 6px 0;
+  border-bottom: 1px solid transparent; transition: color .2s, border-color .2s;
+}
+.site-nav a:hover, .site-nav a[aria-current="page"] {
+  color: var(--navy); border-color: var(--navy);
+}
+
+.nav-toggle { display: none; background: none; border: 0; font-size: 22px; color: var(--navy); cursor: pointer; }
+
+/* ------------------------------------------------------------ ヒーロー */
+
+.hero {
+  position: relative; color: var(--white);
+  min-height: 620px; display: flex; align-items: flex-end;
+  overflow: hidden;
+  background: var(--navy-deep) url("../photos/site/hero.jpg") center 30% / cover no-repeat;
+}
+.hero::after {
+  /* 写真の上に敷くネイビーのベール。文字を読ませつつ写真を活かす */
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(18,29,52,0.30) 0%, rgba(18,29,52,0.55) 45%, rgba(18,29,52,0.92) 100%),
+    linear-gradient(105deg, rgba(27,42,74,0.55) 0%, rgba(27,42,74,0) 65%);
+}
+.hero .container { position: relative; z-index: 1; padding-top: 80px; padding-bottom: 80px; }
+
+.hero-edition {
+  font-family: "Montserrat", sans-serif; font-weight: 700;
+  font-size: clamp(52px, 9vw, 104px); line-height: 0.95; letter-spacing: 0.02em;
+}
+.hero-edition span { color: var(--gold); }
+.hero-title { font-size: clamp(20px, 3.4vw, 34px); font-weight: 700; margin-top: 18px; letter-spacing: 0.04em; }
+.hero-meta {
+  margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.22);
+  display: flex; flex-wrap: wrap; gap: 32px 48px;
+}
+.hero-meta dt {
+  font-family: "Montserrat", sans-serif; font-size: 10px; letter-spacing: 0.2em;
+  color: rgba(255,255,255,0.55); margin-bottom: 4px;
+}
+.hero-meta dd { font-size: 15px; font-weight: 700; letter-spacing: 0.02em; }
+
+/* ------------------------------------------------------------ セクション */
+
+.section { padding: var(--section-y) 0; }
+.section--tint { background: var(--off-white); }
+
+/* 英字（大）+ 和文（小）の2段見出し */
+.section-head { margin-bottom: 44px; }
+.section-head .en-title {
+  font-family: "Montserrat", sans-serif; font-weight: 700;
+  font-size: clamp(30px, 5vw, 46px); line-height: 1.1;
+  letter-spacing: 0.04em; color: var(--navy);
+}
+.section-head .jp-title {
+  font-size: 14px; font-weight: 700; color: var(--ink-mid);
+  letter-spacing: 0.16em; margin-top: 8px;
+}
+.section-head .lead { margin-top: 18px; color: var(--ink-mid); max-width: 60ch; }
+
+.section-foot { margin-top: 40px; text-align: center; }
+
+/* ------------------------------------------------------------ ボタン */
+
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: "Montserrat", sans-serif; font-size: 12px; font-weight: 600;
+  letter-spacing: 0.14em; padding: 15px 34px;
+  border: 1px solid var(--navy); color: var(--navy); background: transparent;
+  transition: background .2s, color .2s;
+}
+.btn:hover { background: var(--navy); color: var(--white); }
+.btn--fill { background: var(--navy); color: var(--white); }
+.btn--fill:hover { background: var(--navy-deep); }
+
+/* ------------------------------------------------------------ 表（順位表・日程） */
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); background: var(--white); }
+
+table.data { width: 100%; border-collapse: collapse; font-size: 14px; white-space: nowrap; }
+table.data thead th {
+  background: var(--navy); color: var(--white);
+  font-family: "Montserrat", sans-serif; font-size: 11px; font-weight: 600;
+  letter-spacing: 0.12em; padding: 14px 12px; text-align: right;
+}
+table.data thead th:first-child, table.data thead th.left { text-align: left; }
+table.data tbody td { padding: 15px 12px; border-bottom: 1px solid var(--line); text-align: right; }
+table.data tbody td:first-child, table.data tbody td.left { text-align: left; }
+table.data tbody tr:last-child td { border-bottom: 0; }
+table.data tbody tr:hover { background: var(--off-white); }
+
+.rank-num {
+  font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 17px;
+  color: var(--navy); width: 56px;
+}
+.team-cell { display: flex; align-items: center; gap: 12px; }
+.team-chip { width: 4px; height: 26px; flex: none; }
+.team-name { font-weight: 700; }
+.num-strong { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 16px; }
+.muted { color: var(--ink-weak); }
+
+/* ------------------------------------------------------------ 試合カード */
+
+.game-list { display: grid; gap: 12px; }
+
+.game-card {
+  background: var(--white); border: 1px solid var(--line);
+  display: grid; grid-template-columns: 150px 1fr auto; align-items: center;
+  gap: 24px; padding: 20px 24px; transition: border-color .2s;
+}
+.game-card:hover { border-color: var(--navy); }
+
+.game-when { border-right: 1px solid var(--line); padding-right: 20px; }
+.game-date { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 15px; color: var(--navy); }
+.game-time { font-size: 12px; color: var(--ink-weak); letter-spacing: 0.06em; }
+
+.game-teams { display: flex; align-items: center; justify-content: center; gap: 20px; }
+.game-team { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; }
+.game-team .name-short { display: none; }
+@media (max-width: 480px) {
+  .game-team .name-full { display: none; }
+  .game-team .name-short { display: inline; }
+}
+.game-team.away { flex-direction: row-reverse; }
+.game-score {
+  font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 24px;
+  color: var(--navy); min-width: 84px; text-align: center; letter-spacing: 0.05em;
+}
+.game-score.pending { font-size: 13px; color: var(--ink-weak); letter-spacing: 0.14em; }
+
+.badge {
+  font-family: "Montserrat", sans-serif; font-size: 10px; font-weight: 600;
+  letter-spacing: 0.12em; padding: 5px 12px; border: 1px solid var(--line-strong);
+  color: var(--ink-mid);
+}
+.badge--live { background: var(--accent); border-color: var(--accent); color: var(--white); }
+.badge--final { background: var(--navy); border-color: var(--navy); color: var(--white); }
+
+/* ------------------------------------------------------------ 大学カード */
+
+.univ-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+
+.univ-card { background: var(--white); padding: 32px 24px; text-align: center; transition: background .2s; }
+.univ-card:hover { background: var(--off-white); }
+.univ-logo {
+  width: 76px; height: 76px; margin: 0 auto 18px; border: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: center;
+  font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 12px; color: var(--ink-weak);
+  object-fit: contain; background: var(--white);
+}
+.univ-en { font-family: "Montserrat", sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; color: var(--ink-weak); }
+.univ-name { font-size: 17px; font-weight: 700; margin-top: 4px; }
+.univ-bar { height: 3px; width: 40px; margin: 14px auto 0; }
+
+/* ------------------------------------------------------------ 選手カード */
+
+.player-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 24px; }
+
+.player-card { background: var(--white); }
+.player-photo {
+  position: relative; aspect-ratio: 1 / 1; background: var(--off-white);
+  border: 1px solid var(--line); overflow: hidden;
+}
+.player-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.player-photo .no-photo {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 40px; color: #d8d8d4;
+}
+.player-no {
+  position: absolute; left: 0; bottom: 0; background: var(--navy); color: var(--white);
+  font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 13px;
+  padding: 5px 11px; letter-spacing: 0.05em;
+}
+.player-body { padding-top: 12px; }
+.player-name { font-size: 15px; font-weight: 700; }
+.player-name-en { font-family: "Montserrat", sans-serif; font-size: 10px; letter-spacing: 0.12em; color: var(--ink-weak); margin-top: 2px; }
+.player-meta { font-size: 12px; color: var(--ink-mid); margin-top: 6px; }
+
+/* ------------------------------------------------------------ ニュース */
+
+.news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+
+.news-card { display: block; background: var(--white); }
+.news-thumb {
+  aspect-ratio: 16 / 10; background: var(--off-white); overflow: hidden;
+  border: 1px solid var(--line);
+}
+.news-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.news-card:hover .news-thumb img { transform: scale(1.04); }
+
+.news-meta { display: flex; align-items: center; gap: 12px; margin: 16px 0 8px; }
+.news-date {
+  font-family: "Montserrat", sans-serif; font-size: 12px; font-weight: 600;
+  letter-spacing: 0.08em; color: var(--ink-weak);
+}
+.news-cat {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+  padding: 4px 10px; border: 1px solid var(--navy); color: var(--navy);
+}
+.news-cat--sponsor { border-color: var(--gold); color: var(--gold); }
+.news-cat--event { border-color: var(--accent); color: var(--accent); }
+
+.news-title { font-size: 15px; font-weight: 700; line-height: 1.7; }
+.news-card:hover .news-title { color: var(--navy); }
+
+/* ------------------------------------------------------------ 概要（写真つき） */
+
+.about-grid { display: grid; grid-template-columns: 6fr 5fr; gap: 56px; align-items: center; }
+.about-photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+
+/* ------------------------------------------------------------ 個人成績 */
+
+.stats-cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; align-items: start; }
+
+.stat-block h3 {
+  font-family: "Montserrat", sans-serif; font-size: 12px; font-weight: 600;
+  letter-spacing: 0.16em; color: var(--navy); padding-bottom: 12px;
+  border-bottom: 2px solid var(--navy); margin-bottom: 4px;
+}
+.stat-block h3 small { display: block; font-family: "Noto Sans JP", sans-serif; font-size: 11px; letter-spacing: 0.1em; color: var(--ink-weak); font-weight: 400; margin-top: 4px; }
+
+.stat-row {
+  display: grid; grid-template-columns: 24px 1fr auto; align-items: center;
+  gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line);
+}
+.stat-row:last-child { border-bottom: 0; }
+.stat-rank { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 15px; color: var(--ink-weak); }
+.stat-row:first-child .stat-rank { color: var(--gold); font-size: 18px; }
+
+/* 顔写真は円形。証明写真の背景が暗くても、四隅が落ちて白地になじむ */
+.stat-face {
+  width: 64px; height: 64px; flex: none; background: var(--off-white);
+  border-radius: 50%; box-shadow: 0 0 0 1px var(--line);
+  display: flex; align-items: center; justify-content: center;
+  font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 17px; color: #c4c4bf;
+  overflow: hidden;
+}
+.stat-face img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+
+.stat-who { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.stat-name { font-weight: 700; font-size: 15px; }
+.stat-univ { font-size: 11px; color: var(--ink-weak); letter-spacing: 0.04em; }
+.stat-value { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 20px; color: var(--navy); }
+.stat-value small { font-size: 10px; font-weight: 600; color: var(--ink-weak); margin-left: 3px; letter-spacing: 0.1em; }
+
+/* ------------------------------------------------------------ メッセージ */
+
+.message-grid { display: grid; grid-template-columns: 5fr 6fr; gap: 56px; align-items: center; }
+.message-photo { position: relative; }
+.message-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.message-photo::after {
+  content: ""; position: absolute; left: -14px; bottom: -14px;
+  width: 96px; height: 96px; border-left: 3px solid var(--gold); border-bottom: 3px solid var(--gold);
+}
+.message-body p + p { margin-top: 1.4em; }
+.message-lead { font-size: 20px; font-weight: 700; line-height: 1.9; letter-spacing: 0.02em; }
+.message-sign {
+  margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line);
+  font-size: 13px; color: var(--ink-mid);
+}
+.message-sign strong { display: block; font-size: 16px; color: var(--ink); margin-top: 4px; }
+
+/* ------------------------------------------------------------ ギャラリー */
+
+.gallery {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 200px; gap: 8px;
+}
+.gallery > * { display: block; overflow: hidden; background: var(--off-white); }
+.gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.gallery > *:hover img { transform: scale(1.04); }
+.gallery .wide { grid-column: span 2; }
+.gallery .tall { grid-row: span 2; }
+
+/* ------------------------------------------------------------ お問い合わせ */
+
+.contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.contact-card { background: var(--white); padding: 34px 28px; }
+.contact-card .en-label {
+  font-family: "Montserrat", sans-serif; font-size: 10px; font-weight: 600;
+  letter-spacing: 0.18em; color: var(--ink-weak);
+}
+.contact-card h3 { font-size: 16px; font-weight: 700; margin: 6px 0 12px; }
+.contact-card p { font-size: 13px; color: var(--ink-mid); }
+.contact-card a.link {
+  display: inline-block; margin-top: 14px; font-weight: 700; font-size: 14px;
+  color: var(--navy); border-bottom: 1px solid var(--navy); padding-bottom: 2px;
+}
+.contact-card a.link:hover { color: var(--accent); border-color: var(--accent); }
+
+/* ------------------------------------------------------------ フッター */
+
+.site-footer { background: var(--navy-deep); color: rgba(255,255,255,0.7); padding: 64px 0 32px; margin-top: 0; }
+.site-footer .cols { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
+.site-footer h3 { font-family: "Montserrat", sans-serif; font-size: 12px; letter-spacing: 0.16em; color: var(--white); margin-bottom: 14px; }
+.site-footer ul { list-style: none; display: grid; gap: 8px; font-size: 13px; }
+.site-footer a:hover { color: var(--white); }
+.site-footer .copyright {
+  margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.14);
+  font-size: 11px; letter-spacing: 0.06em; color: rgba(255,255,255,0.45);
+}
+
+/* ------------------------------------------------------------ レスポンシブ */
+
+@media (max-width: 1000px) {
+  .news-grid { grid-template-columns: 1fr; gap: 28px; }
+  .about-grid { grid-template-columns: 1fr; gap: 32px; }
+  .stats-cols { grid-template-columns: 1fr; gap: 40px; }
+  .message-grid { grid-template-columns: 1fr; gap: 36px; }
+  .message-photo img { aspect-ratio: 3 / 2; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 150px; }
+}
+
+@media (max-width: 900px) {
+  :root { --section-y: 64px; }
+  .site-nav { display: none; }
+  .nav-toggle { display: block; }
+  /* ☰ を押すとヘッダーの下にメニューを縦に開く */
+  .site-header.nav-open .site-nav {
+    display: block; position: absolute; top: 72px; left: 0; right: 0;
+    background: var(--white); border-bottom: 1px solid var(--line);
+    padding: 4px var(--gutter) 12px; box-shadow: 0 12px 24px rgba(18,29,52,0.08);
+  }
+  .site-header.nav-open .site-nav ul { flex-direction: column; gap: 0; }
+  .site-header.nav-open .site-nav a { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .site-header.nav-open .site-nav li:last-child a { border-bottom: 0; }
+  .site-footer .cols { grid-template-columns: 1fr; }
+  .message-lead { font-size: 17px; }
+  .game-card { grid-template-columns: 1fr; gap: 14px; }
+  .game-when { border-right: 0; border-bottom: 1px solid var(--line); padding: 0 0 12px; display: flex; gap: 12px; align-items: baseline; }
+  .game-teams { justify-content: space-between; }
+  .hero { min-height: 420px; }
+  .hero-meta { gap: 20px 28px; }
+}
+
+/* ------------------------------------------------------------ 下層ページ */
+
+.page-head {
+  position: relative; background: var(--navy-deep); color: var(--white);
+  padding: 148px 0 68px; overflow: hidden;
+  background-size: cover; background-position: center 40%;
+}
+.page-head::before {
+  /* 写真の上に敷くベール。ヒーローと同じ考え方で、文字側を濃くする */
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(18,29,52,0.62) 0%, rgba(18,29,52,0.78) 100%),
+    linear-gradient(105deg, rgba(18,29,52,0.75) 0%, rgba(18,29,52,0.25) 70%);
+}
+.page-head .container { position: relative; z-index: 1; }
+.page-head .en-title {
+  font-family: "Montserrat", sans-serif; font-weight: 700;
+  font-size: clamp(32px, 6vw, 56px); line-height: 1; letter-spacing: 0.04em;
+}
+.page-head .jp-title {
+  font-size: 14px; font-weight: 700; letter-spacing: 0.18em;
+  color: rgba(255,255,255,0.62); margin-top: 10px;
+}
+.page-head .lead { margin-top: 18px; color: rgba(255,255,255,0.75); max-width: 62ch; font-size: 14px; }
+
+.day-head {
+  display: flex; align-items: baseline; gap: 14px;
+  margin: 52px 0 16px; padding-bottom: 12px; border-bottom: 2px solid var(--navy);
+}
+.day-head:first-of-type { margin-top: 0; }
+.day-head .d-date { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 22px; color: var(--navy); }
+.day-head .d-dow { font-family: "Montserrat", sans-serif; font-size: 12px; letter-spacing: 0.14em; color: var(--ink-weak); }
+.day-head .d-count { margin-left: auto; font-size: 12px; color: var(--ink-weak); }
+
+.empty-state {
+  padding: 72px 24px; text-align: center; color: var(--ink-weak);
+  border: 1px dashed var(--line-strong); font-size: 14px;
+}
+
+.note-box {
+  margin-top: 36px; padding: 24px 28px; background: var(--off-white);
+  border-left: 3px solid var(--navy); font-size: 13px; color: var(--ink-mid);
+}
+.note-box h3 { font-size: 13px; color: var(--ink); margin-bottom: 10px; letter-spacing: 0.06em; }
+.note-box ol { margin: 0 0 0 1.3em; }
+.note-box li { margin-bottom: 3px; }
+
+/* チームページ */
+.team-hero { display: flex; align-items: center; gap: 28px; padding-bottom: 32px; border-bottom: 1px solid var(--line); }
+.team-hero .t-logo {
+  width: 104px; height: 104px; flex: none; border: 1px solid var(--line); background: var(--white);
+  display: flex; align-items: center; justify-content: center; object-fit: contain;
+  font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 12px; color: var(--ink-weak);
+}
+.team-hero .t-en { font-family: "Montserrat", sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: var(--ink-weak); }
+.team-hero .t-name { font-size: 30px; font-weight: 700; margin: 2px 0 10px; }
+.team-hero .t-bar { height: 4px; width: 56px; margin-bottom: 14px; }
+.team-meta { display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 13px; color: var(--ink-mid); }
+.team-meta b { color: var(--ink); font-weight: 700; }
+
+.pos-head {
+  font-family: "Montserrat", sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.16em;
+  color: var(--navy); margin: 48px 0 20px; padding-bottom: 10px; border-bottom: 1px solid var(--line);
+}
+.pos-head span { font-family: "Noto Sans JP", sans-serif; font-size: 11px; color: var(--ink-weak); letter-spacing: 0.08em; margin-left: 10px; }
+
+a.player-card:hover .player-name { color: var(--navy); }
+a.player-card:hover .player-photo { border-color: var(--navy); }
+
+@media (max-width: 900px) {
+  .page-head { padding: 118px 0 48px; }
+  .team-hero { flex-direction: column; align-items: flex-start; gap: 18px; }
+}
+
+/* ------------------------------------------------------------ 七角形の大学配置 */
+
+.heptagon {
+  position: relative; width: 100%; max-width: 660px; margin: 0 auto;
+  aspect-ratio: 1 / 1;
+}
+.heptagon > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+.hept-node {
+  position: absolute; width: 136px; margin-left: -68px; margin-top: -58px;
+  text-align: center; z-index: 1;
+}
+.hept-logo {
+  width: 66px; height: 66px; margin: 0 auto 9px;
+  border: 1px solid var(--line); background: var(--white);
+  display: flex; align-items: center; justify-content: center; object-fit: contain;
+  font-family: "Montserrat", sans-serif; font-size: 9px; font-weight: 600;
+  letter-spacing: 0.1em; color: var(--ink-weak);
+  transition: border-color .2s, transform .2s;
+}
+.hept-node:hover .hept-logo { border-color: var(--navy); transform: translateY(-3px); }
+.hept-name { font-size: 13px; font-weight: 700; line-height: 1.5; }
+.hept-en { font-family: "Montserrat", sans-serif; font-size: 9px; font-weight: 600; letter-spacing: 0.14em; color: var(--ink-weak); }
+.hept-bar { height: 3px; width: 30px; margin: 7px auto 0; }
+
+.hept-center { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; }
+.hept-center .num {
+  font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 76px;
+  line-height: 1; color: var(--gold);
+}
+.hept-center .label {
+  font-family: "Montserrat", sans-serif; font-size: 10px; font-weight: 600;
+  letter-spacing: 0.26em; color: var(--ink-weak); margin-top: 6px;
+}
+
+/* 狭い画面では七角形をやめて、通常のグリッドに切り替える */
+.univ-grid.heptagon-fallback { display: none; }
+@media (max-width: 880px) {
+  .heptagon { display: none; }
+  .univ-grid.heptagon-fallback { display: grid; }
+}
+
+/* ------------------------------------------------------------ 大学ページ */
+
+.team-photo { margin: 44px 0 0; }
+.team-photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.team-photo figcaption { font-size: 12px; color: var(--ink-weak); margin-top: 10px; letter-spacing: 0.04em; }
+.team-photo--empty {
+  aspect-ratio: 3 / 2; background: var(--off-white);
+  border: 1px dashed var(--line-strong);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ink-weak); font-size: 13px; text-align: center; line-height: 2;
+}
+
+.team-intro { max-width: 68ch; margin-top: 36px; font-size: 15px; }
+.team-intro h3 {
+  font-family: "Montserrat", sans-serif; font-size: 12px; font-weight: 600;
+  letter-spacing: 0.16em; color: var(--navy); margin-bottom: 14px;
+}
+/* SNSは部によって複数運用しているので、何個でも横に並ぶようにしてある */
+.team-sns-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.team-sns {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-size: 13px; font-weight: 700; color: var(--navy);
+  border: 1px solid var(--line-strong); padding: 7px 14px;
+  transition: color .2s, border-color .2s;
+}
+.team-sns .sns-label {
+  font-size: 9.5px; font-weight: 600; letter-spacing: 0.14em; color: var(--ink-weak);
+}
+.team-sns:hover { color: var(--accent); border-color: var(--accent); }
+.team-sns:hover .sns-label { color: var(--accent); }
+
+/* 役職バッジと今大会の目標 */
+.player-role {
+  display: inline-block; margin-left: 8px; vertical-align: 2px;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+  padding: 2px 8px; border: 1px solid var(--gold); color: var(--gold);
+}
+.player-tag-women {
+  display: inline-block; margin-left: 8px; vertical-align: 2px;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+  padding: 2px 8px; background: var(--navy); color: var(--white);
+}
+.team-goal { font-size: 19px; font-weight: 700; letter-spacing: 0.04em; color: var(--navy); }
+
+/* プロデューサー挨拶: 写真を右側に。写真が無い間はテキストだけを表示する */
+.message-grid.reverse .message-photo { order: 2; }
+.message-grid.reverse .message-photo::after { left: auto; right: -14px; border-left: 0; border-right: 3px solid var(--gold); }
+.message-photo.is-empty { display: none; }
+.message-grid:has(.message-photo.is-empty) { grid-template-columns: 1fr; }
+
+/* ------------------------------------------------------------ ABOUT（大会概要） */
+
+.spec-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.spec-table th, .spec-table td { padding: 16px 18px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.spec-table th { width: 170px; font-weight: 700; color: var(--navy); white-space: nowrap; background: var(--off-white); }
+.spec-table tr:last-child th, .spec-table tr:last-child td { border-bottom: 0; }
+.spec-wrap { border: 1px solid var(--line); overflow-x: auto; }
+
+.reg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.reg-item { background: var(--white); padding: 26px 24px; }
+.reg-item .v { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 30px; color: var(--navy); line-height: 1.2; }
+.reg-item .v small { font-size: 14px; margin-left: 2px; }
+.reg-item .k { font-size: 12px; color: var(--ink-mid); margin-top: 6px; letter-spacing: 0.06em; }
+
+/* ------------------------------------------------------------ GUIDE（観戦ガイド） */
+
+.basic-rule { background: var(--navy); color: var(--white); padding: 44px 40px; text-align: center; }
+.basic-rule .t { font-size: clamp(19px, 3.2vw, 27px); font-weight: 700; letter-spacing: 0.03em; }
+.basic-rule .d { margin-top: 12px; font-size: 14px; color: rgba(255,255,255,0.78); }
+.fact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: rgba(255,255,255,0.16); margin-top: 32px; }
+.fact-item { background: var(--navy); padding: 18px 10px; }
+.fact-item .v { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 34px; color: var(--gold); line-height: 1; }
+.fact-item .k { font-size: 11px; color: rgba(255,255,255,0.65); margin-top: 8px; }
+
+.pos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+.pos-card { border: 1px solid var(--line); background: var(--white); padding: 30px 28px; }
+.pos-card .abbr { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 34px; color: var(--navy); line-height: 1; }
+.pos-card .name { font-size: 15px; font-weight: 700; margin: 6px 0 14px; color: var(--ink-mid); }
+.pos-card .sub { font-size: 13px; font-weight: 700; color: var(--navy); margin: 14px 0 4px; }
+.pos-card p { font-size: 13.5px; color: var(--ink-mid); }
+
+.rule-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
+.rule-card { border: 1px solid var(--line); background: var(--white); padding: 28px 26px; }
+.rule-card.wide { grid-column: 1 / -1; }
+.rule-card .icon { font-size: 30px; }
+.rule-card .t { font-size: 17px; font-weight: 700; margin-top: 10px; }
+.rule-card .s { font-family: "Montserrat", sans-serif; font-size: 11px; letter-spacing: 0.14em; color: var(--ink-weak); margin-bottom: 12px; }
+.rule-card p { font-size: 13.5px; color: var(--ink-mid); }
+.rule-alert { display: inline-block; margin-top: 12px; font-size: 11px; font-weight: 700; color: var(--accent); border: 1px solid var(--accent); padding: 3px 10px; }
+
+/* リンク図（白基調） */
+.rink-wrap { max-width: 760px; margin: 0 auto; }
+.rink { position: relative; aspect-ratio: 2.2 / 1; background: #eef4f8; border: 2px solid var(--line-strong); border-radius: 60px; overflow: hidden; }
+.rink .line { position: absolute; top: 0; bottom: 0; width: 3px; }
+.rink .line.red { background: #d34a4a; }
+.rink .line.blue { background: #3d6bb3; }
+.rink .dot { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #d34a4a; transform: translate(-50%, -50%); }
+.rink .circle { position: absolute; left: 50%; top: 50%; width: 90px; height: 90px; border: 2px solid #3d6bb3; border-radius: 50%; transform: translate(-50%, -50%); }
+.rink .goal { position: absolute; top: 50%; width: 8px; height: 34px; background: var(--accent); transform: translateY(-50%); }
+.rink-caption { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: center; margin-top: 16px; font-size: 12px; color: var(--ink-mid); }
+.rink-caption b { font-weight: 700; }
+.rink-caption .sw { display: inline-block; width: 10px; height: 10px; margin-right: 5px; vertical-align: -1px; }
+
+/* ------------------------------------------------------------ NEWS一覧 */
+
+.news-list { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.news-item { background: var(--white); padding: 26px 28px; display: grid; grid-template-columns: 210px 1fr; gap: 20px; }
+.news-item .when { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.news-item .title { font-size: 16px; font-weight: 700; line-height: 1.7; }
+.news-item .body { margin-top: 8px; font-size: 14px; color: var(--ink-mid); }
+.news-item .thumb { margin-top: 14px; max-width: 420px; }
+.news-item a.more { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--navy); border-bottom: 1px solid var(--navy); }
+@media (max-width: 760px) { .news-item { grid-template-columns: 1fr; gap: 10px; } .news-item .when { flex-direction: row; align-items: center; } }
+
+/* ------------------------------------------------------------ PARTNER */
+
+.tier-head { font-family: "Montserrat", sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.18em; color: var(--gold); margin: 52px 0 20px; padding-bottom: 10px; border-bottom: 2px solid var(--gold); }
+.tier-head:first-of-type { margin-top: 0; }
+.tier-head span { font-family: "Noto Sans JP", sans-serif; font-size: 11px; color: var(--ink-weak); letter-spacing: 0.08em; margin-left: 10px; }
+.sponsor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; }
+.sponsor-card { border: 1px solid var(--line); background: var(--white); padding: 26px 24px; text-align: center; transition: border-color .2s; }
+.sponsor-card:hover { border-color: var(--navy); }
+.sponsor-card .logo { height: 72px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+.sponsor-card .logo img { max-height: 100%; max-width: 100%; object-fit: contain; }
+.sponsor-card .logo .txt { font-weight: 700; font-size: 17px; color: var(--navy); }
+.sponsor-card .desc { font-size: 12px; color: var(--ink-mid); margin-top: 6px; }
+
+/* ------------------------------------------------------------ 試合詳細 */
+
+.match-board { border: 1px solid var(--line); background: var(--white); padding: 40px 32px; }
+.match-teams { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; }
+.match-team { text-align: center; }
+.match-team .nm { font-size: clamp(16px, 2.8vw, 24px); font-weight: 700; }
+.match-team .en { font-family: "Montserrat", sans-serif; font-size: 11px; letter-spacing: 0.16em; color: var(--ink-weak); margin-top: 4px; }
+.match-team .bar { height: 4px; width: 48px; margin: 12px auto 0; }
+.match-score { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: clamp(38px, 7vw, 64px); color: var(--navy); letter-spacing: 0.04em; white-space: nowrap; }
+.match-score.pending { font-size: clamp(22px, 4vw, 32px); color: var(--ink-weak); }
+.match-meta { display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: center; margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-mid); }
+
+.goal-timeline { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.goal-row { background: var(--white); padding: 15px 20px; display: grid; grid-template-columns: 64px 4px 1fr auto; gap: 16px; align-items: center; }
+.goal-row .tm { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 14px; color: var(--navy); }
+.goal-row .chip { width: 4px; height: 30px; }
+.goal-row .who { font-size: 14px; }
+.goal-row .who b { font-weight: 700; }
+.goal-row .who .as { font-size: 12px; color: var(--ink-weak); }
+.goal-kind { font-family: "Montserrat", sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; border: 1px solid var(--line-strong); color: var(--ink-mid); padding: 3px 9px; }
+.period-label { background: var(--off-white); padding: 10px 20px; font-family: "Montserrat", sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; color: var(--navy); }
+
+/* ------------------------------------------------------------ 得点経過タイムライン（左右分け） */
+
+.tl-head {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  gap: 16px; margin-bottom: 20px; padding: 14px 18px;
+  background: var(--navy); color: var(--white);
+}
+.tl-head .t { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 10px; }
+.tl-head .t.away { justify-content: flex-end; }
+.tl-head .vs { font-family: "Montserrat", sans-serif; font-size: 10px; letter-spacing: 0.2em; color: rgba(255,255,255,0.6); }
+.tl-head .chip { width: 10px; height: 10px; flex: none; }
+
+.tl { position: relative; }
+.tl::before {
+  /* 中央のタイムライン軸 */
+  content: ""; position: absolute; left: 50%; top: 0; bottom: 0;
+  width: 2px; background: var(--line); transform: translateX(-1px);
+}
+
+.tl-period {
+  position: relative; text-align: center; margin: 26px 0 18px;
+}
+.tl-period span {
+  position: relative; z-index: 1; display: inline-block;
+  background: var(--off-white); border: 1px solid var(--line-strong);
+  font-family: "Montserrat", sans-serif; font-size: 11px; font-weight: 600;
+  letter-spacing: 0.18em; color: var(--navy); padding: 6px 22px;
+}
+
+.tl-row {
+  position: relative; display: grid;
+  grid-template-columns: 1fr 118px 1fr;
+  align-items: center; gap: 12px; margin-bottom: 14px;
+}
+
+.tl-mid { position: relative; z-index: 1; text-align: center; }
+.tl-score {
+  display: inline-block; background: var(--white); border: 1px solid var(--line-strong);
+  font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 17px;
+  padding: 5px 12px; letter-spacing: 0.04em; color: var(--ink-weak);
+}
+.tl-score b { color: var(--navy); font-size: 19px; }
+.tl-time {
+  display: block; margin-top: 5px;
+  font-family: "Montserrat", sans-serif; font-size: 11px; font-weight: 600;
+  letter-spacing: 0.08em; color: var(--ink-weak);
+}
+
+/* 得点カード */
+.tl-goal {
+  display: flex; align-items: center; gap: 14px;
+  background: var(--white); border: 1px solid var(--line);
+  padding: 12px 16px;
+}
+.tl-home .tl-goal { flex-direction: row-reverse; text-align: right; border-right: 4px solid var(--tlc, var(--navy)); justify-content: flex-start; }
+.tl-away .tl-goal { border-left: 4px solid var(--tlc, var(--navy)); text-align: left; }
+
+/* 得点の記録カードなので、角のある四角のまま。丸はランキング側だけ */
+.tl-face {
+  width: 82px; height: 82px; flex: none; overflow: hidden;
+  background: var(--off-white); border: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: center;
+}
+.tl-face img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.tl-face .num { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 24px; color: #c0c0bb; }
+
+.tl-scorer { font-size: 16px; font-weight: 700; line-height: 1.4; }
+.tl-scorer small { font-family: "Montserrat", sans-serif; font-size: 11px; font-weight: 600; color: var(--ink-weak); margin-left: 6px; }
+.tl-home .tl-scorer small { margin-left: 0; margin-right: 6px; }
+.tl-assist { font-size: 13.5px; color: var(--ink-mid); margin-top: 3px; line-height: 1.5; }
+.tl-assist b { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: var(--ink-weak); margin-right: 4px; }
+.tl-kind {
+  display: inline-block; margin-top: 6px;
+  font-family: "Montserrat", sans-serif; font-size: 10px; font-weight: 600;
+  letter-spacing: 0.1em; border: 1px solid var(--accent); color: var(--accent); padding: 2px 8px;
+}
+
+@media (max-width: 760px) {
+  .tl::before { display: none; }
+  .tl-row { grid-template-columns: 1fr; gap: 6px; }
+  .tl-mid { order: -1; }
+  .tl-mid .tl-score { background: var(--off-white); }
+  .tl-home .tl-goal { flex-direction: row; text-align: left; border-right: 0; border-left: 4px solid var(--tlc, var(--navy)); }
+  .tl-home .tl-scorer small { margin-left: 6px; margin-right: 0; }
+}
+
+/* ------------------------------------------------------------ RESULT系のタブ */
+
+.subtabs-wrap { background: var(--off-white); border-bottom: 1px solid var(--line); }
+.subtabs { display: flex; max-width: 760px; margin: 0 auto; }
+.subtabs a {
+  flex: 1; text-align: center; padding: 15px 8px;
+  font-size: 13px; font-weight: 700; letter-spacing: 0.08em;
+  color: var(--ink-mid); border-bottom: 3px solid transparent;
+  transition: color .2s, border-color .2s;
+}
+.subtabs a:hover { color: var(--navy); }
+.subtabs a.on { color: var(--navy); border-bottom-color: var(--navy); }
+.subtabs a .en { display: block; font-size: 9px; font-weight: 600; letter-spacing: 0.18em; color: var(--ink-weak); margin-bottom: 2px; }
+
+/* ------------------------------------------------------------ 選手個人ページ */
+
+a.stat-row { transition: background .15s; }
+a.stat-row:hover { background: var(--off-white); }
+a.stat-row:hover .stat-name { color: var(--navy); text-decoration: underline; }
+
+.pp-face {
+  width: 148px; height: 148px; flex: none; overflow: hidden;
+  border-radius: 50%; box-shadow: 0 0 0 1px var(--line); background: var(--off-white);
+  display: flex; align-items: center; justify-content: center;
+}
+.pp-face img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.pp-face .num { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 40px; color: #cfcfca; }
+
+.pp-log { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.pp-log a {
+  background: var(--white); padding: 13px 18px;
+  display: grid; grid-template-columns: 70px 84px 1fr auto; gap: 14px; align-items: center;
+  font-size: 14px; transition: background .15s;
+}
+.pp-log a:hover { background: var(--off-white); }
+.pp-log .d { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 13px; color: var(--navy); }
+.pp-log .k {
+  font-family: "Montserrat", sans-serif; font-size: 10px; font-weight: 700; letter-spacing: .12em;
+  text-align: center; padding: 3px 0; border: 1px solid var(--navy); color: var(--navy);
+}
+.pp-log .k.assist { border-color: var(--gold); color: var(--gold); }
+.pp-log .t { font-family: "Montserrat", sans-serif; font-size: 12px; color: var(--ink-weak); }
+
+.tl-scorer a:hover, .player-name a:hover { color: var(--navy); text-decoration: underline; }
+@media (max-width: 700px) { .pp-log a { grid-template-columns: 60px 64px 1fr; } .pp-log .t { display: none; } }
