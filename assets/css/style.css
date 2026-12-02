@@ -848,3 +848,9 @@ a.stat-row:hover .stat-name { color: var(--navy); text-decoration: underline; }
 
 .tl-scorer a:hover, .player-name a:hover { color: var(--navy); text-decoration: underline; }
 @media (max-width: 700px) { .pp-log a { grid-template-columns: 60px 64px 1fr; } .pp-log .t { display: none; } }
+
+/* スマホではヘッダーのロゴ文字を1行に収める（「第73回 七大戦」は隠す） */
+@media (max-width: 600px) {
+  .brand-mark { font-size: 16px; letter-spacing: 0.08em; white-space: nowrap; }
+  .brand-sub { display: none; }
+}
