@@ -407,6 +407,34 @@ function openModal(html, bind) {
   document.body.appendChild(m); bind(m); return m;
 }
 let lastPeriod = 1;
+// 時間の入力欄。スコアボードの時計（残り時間）をそのまま入れてもらい、シートに書く通算時間をその場で見せる
+function clockField(e) {
+  return `<label class="fld">タイマーの残り時間<br><small>スコアボードの時計に出ている残り時間を、そのまま入れてください</small></label>
+    <input class="txt" id="clk" inputmode="numeric" placeholder="例 12:34" value="${esc(e.clock)}" autocomplete="off">
+    <p class="note" id="clk-hint" style="margin-top:4px"></p>`;
+}
+function bindClock(m, e) {
+  const inp = m.querySelector("#clk"), hint = m.querySelector("#clk-hint");
+  const show = () => {
+    const t = parseClock(inp.value);
+    hint.textContent = !inp.value.trim() ? ""
+      : t === null ? "0:00〜15:00 の残り時間を入れてください"
+      : `${e.p}P 残り ${fmt(t)} → シートには通算 ${fmt((e.p - 1) * PERIOD_SEC + PERIOD_SEC - t)} と記入されます`;
+    hint.style.color = t === null && inp.value.trim() ? "var(--red)" : "";
+  };
+  // 数字だけ打たれたら、コロンを補って「12:34」の形で見せる
+  // （自分でコロンを打った人には手を出さない）
+  let auto = !inp.value.includes(":") || /^\d{1,2}:\d{2}$/.test(inp.value);
+  inp.addEventListener("input", ev => {
+    if (ev.data === ":" || ev.data === "：") auto = false;
+    if (auto) {
+      const d = inp.value.replace(/\D/g, "").slice(0, 4);
+      inp.value = d.length >= 3 ? d.slice(0, -2) + ":" + d.slice(-2) : d;
+    }
+    show();
+  });
+  show();
+}
 
 /* ============================================================== ③得点 */
 function goalsHTML() {
@@ -416,7 +444,7 @@ function goalsHTML() {
       <button class="btn" data-edit="${esc(g.id)}" style="height:38px">修正</button></li>`).join("");
   return `<div class="card"><h2>得点 <small>時刻順</small></h2>${items ? `<ul class="list">${items}</ul>` : `<p class="note">まだありません</p>`}</div>
     <div class="row"><button class="btn pri grow" data-add="A">＋ ${esc(teamName("A"))} の得点</button><button class="btn pri grow" data-add="B">＋ ${esc(teamName("B"))} の得点</button></div>
-    <p class="note" style="margin-top:10px">時間は<b>タイマーの表示どおり（残り時間）</b>に入れてください。シートには試合開始からの通算時間で記入されます。</p>`;
+    <p class="note" style="margin-top:10px">時間は<b>タイマーの残り時間</b>を入れてください。シートには試合開始からの通算時間に直して記入されます。</p>`;
 }
 function goalForm(g) {
   const e = g ? { ...g } : { id: "g" + Date.now(), team: "A", p: lastPeriod, clock: "", g: "", a1: "", a2: "", gs: "EQ" };
@@ -428,7 +456,7 @@ function bindGoals() {
     const draw = m => {
       m.querySelector(".panel").innerHTML = `<h3>${existing ? "得点を修正" : "得点を追加"}</h3>
         ${teamSeg(e.team)}<label class="fld">ピリオド</label>${periodSeg(e.p)}
-        <label class="fld">タイマーの表示（残り時間）</label><input class="txt" id="clk" inputmode="numeric" placeholder="例 1234 → 12:34" value="${esc(e.clock)}">
+        ${clockField(e)}
         <label class="fld">得点者（G）</label>${numPad(e.team, "pg", e.g)}
         <label class="fld">アシスト1（A1）</label>${numPad(e.team, "pa1", e.a1, { none: true })}
         <label class="fld">アシスト2（A2）</label>${numPad(e.team, "pa2", e.a2, { none: true })}
@@ -436,6 +464,7 @@ function bindGoals() {
         <p class="warn" id="err" style="margin-top:8px"></p>
         <div class="row" style="margin-top:10px">${existing ? `<button class="btn danger" id="del">削除</button>` : ""}<button class="btn grow" id="cancel">やめる</button><button class="btn pri grow" id="ok">保存</button></div>`;
       const q = s => m.querySelectorAll(s);
+      bindClock(m, e);
       q(".tm").forEach(b => b.onclick = () => { e.team = b.dataset.t; e.g = e.a1 = e.a2 = ""; e.clock = m.querySelector("#clk").value; draw(m); });
       q(".per").forEach(b => b.onclick = () => { e.p = +b.dataset.p; e.clock = m.querySelector("#clk").value; draw(m); });
       [["pg", "g"], ["pa1", "a1"], ["pa2", "a2"]].forEach(([c, k]) => q("." + c).forEach(b => b.onclick = () => { e[k] = b.dataset.no; e.clock = m.querySelector("#clk").value; draw(m); }));
@@ -469,7 +498,7 @@ function pensHTML() {
       <button class="btn" data-edit="${esc(x.id)}" style="height:38px">修正</button></li>`).join("");
   return `<div class="card"><h2>反則 <small>時刻順</small></h2>${items ? `<ul class="list">${items}</ul>` : `<p class="note">まだありません</p>`}</div>
     <div class="row"><button class="btn pri grow" data-add="A">＋ ${esc(teamName("A"))} の反則</button><button class="btn pri grow" data-add="B">＋ ${esc(teamName("B"))} の反則</button></div>
-    <p class="note" style="margin-top:10px">時間はタイマーの表示どおり（残り時間）。ベンチマイナーは「ベンチ」を選び、反則名に BENCH を選んでください。</p>`;
+    <p class="note" style="margin-top:10px">時間は<b>タイマーの残り時間</b>を入れてください。ベンチマイナーは「ベンチ」を選び、反則名に BENCH を選んでください。</p>`;
 }
 function bindPens() {
   const open = (team, existing) => {
@@ -477,13 +506,14 @@ function bindPens() {
     const draw = m => {
       m.querySelector(".panel").innerHTML = `<h3>${existing ? "反則を修正" : "反則を追加"}</h3>
         ${teamSeg(e.team)}<label class="fld">ピリオド</label>${periodSeg(e.p)}
-        <label class="fld">タイマーの表示（残り時間）</label><input class="txt" id="clk" inputmode="numeric" placeholder="例 1234 → 12:34" value="${esc(e.clock)}">
+        ${clockField(e)}
         <label class="fld">選手</label>${numPad(e.team, "pn", e.no, { extra: `<button class="pn ${e.no === "BP" ? "on" : ""}" data-no="BP">BP<small>ベンチ</small></button>` })}
         <label class="fld">分数</label><div class="seg">${MINUTES.map(x => `<button class="mn ${e.min === x ? "on" : ""}" data-m="${x}">${x}</button>`).join("")}</div>
         <label class="fld">反則</label><select class="sel" id="off"><option value="">選んでください</option>${OFFENCES.map(([c, j]) => `<option value="${c}" ${c === e.off ? "selected" : ""}>${c}${j ? "　" + j : ""}</option>`).join("")}</select>
         <p class="warn" id="err" style="margin-top:8px"></p>
         <div class="row" style="margin-top:10px">${existing ? `<button class="btn danger" id="del">削除</button>` : ""}<button class="btn grow" id="cancel">やめる</button><button class="btn pri grow" id="ok">保存</button></div>`;
       const q = s => m.querySelectorAll(s);
+      bindClock(m, e);
       const keep = () => { e.clock = m.querySelector("#clk").value; e.off = m.querySelector("#off").value; };
       q(".tm").forEach(b => b.onclick = () => { keep(); e.team = b.dataset.t; e.no = ""; draw(m); });
       q(".per").forEach(b => b.onclick = () => { keep(); e.p = +b.dataset.p; draw(m); });
@@ -531,9 +561,10 @@ function askTime(title, extraHTML, onOk, init = {}) {
   const e = { p: init.p || lastPeriod, clock: init.clock || "" , no: init.no ?? null };
   const draw = m => {
     m.querySelector(".panel").innerHTML = `<h3>${title}</h3><label class="fld">ピリオド</label>${periodSeg(e.p)}
-      <label class="fld">タイマーの表示（残り時間）</label><input class="txt" id="clk" inputmode="numeric" placeholder="例 1500 → 15:00" value="${esc(e.clock)}">
+      ${clockField(e)}
       ${extraHTML(e)}<p class="warn" id="err" style="margin-top:8px"></p>
       <div class="row" style="margin-top:10px"><button class="btn grow" id="cancel">やめる</button><button class="btn pri grow" id="ok">保存</button></div>`;
+    bindClock(m, e);
     m.querySelectorAll(".per").forEach(b => b.onclick = () => { e.clock = m.querySelector("#clk").value; e.p = +b.dataset.p; draw(m); });
     m.querySelectorAll(".pn").forEach(b => b.onclick = () => { e.clock = m.querySelector("#clk").value; e.no = b.dataset.no; draw(m); });
     m.querySelector("#cancel").onclick = () => m.remove();
