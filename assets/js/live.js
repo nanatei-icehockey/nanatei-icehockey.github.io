@@ -21,7 +21,10 @@
     });
   };
   // 試合当日（日本時間0時）より前に送られた内容は、大会前の試し入力なので出さない
+  // ただし URL に ?livetest=1 を付けて開いたときは、運営の確認用に試し入力も出す（その人の画面だけ）
+  var TEST = /[?&]livetest=1/.test(location.search);
   var fresh = function (el, g) {
+    if (TEST) return true;
     var d = el.getAttribute("data-date");
     return !d || !g.updated || new Date(g.updated) >= new Date(d + "T00:00:00+09:00");
   };
