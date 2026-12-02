@@ -5,6 +5,9 @@
  * ページそのものが正しいので触らない（data-final="1" の付いたもの）。
  */
 (function () {
+  // 顔写真のパスはサイトの一番上からなので、このスクリプトの置き場所から基準を出す（game/ 配下でも動くように）
+  var me = document.currentScript && document.currentScript.src;
+  var BASE = me ? me.replace(/assets\/js\/live\.js.*$/, "") : "";
   var cfg = window.NANATEI_LIVE || {};
   if (!cfg.endpoint) return;
   var cards = document.querySelectorAll("[data-game]:not([data-final])");
@@ -22,6 +25,14 @@
     var d = el.getAttribute("data-date");
     return !d || !g.updated || new Date(g.updated) >= new Date(d + "T00:00:00+09:00");
   };
+  // 得点者の顔写真。写真が無い選手は背番号の丸を出す
+  var faceHTML = function (el, x) {
+    var univ = el.getAttribute(x.team === "A" ? "data-home" : "data-away");
+    var path = (cfg.faces || {})[univ + "|" + x.g];
+    return path
+      ? '<span class="live-face"><img src="' + esc(BASE + path) + '" alt=""></span>'
+      : '<span class="live-face en">' + esc(x.g) + "</span>";
+  };
   var label = function (g) { return g.status === "done" ? "速報 試合終了" : "LIVE " + (g.period ? g.period + "P" : ""); };
 
   function paintCard(el, g) {
@@ -36,6 +47,16 @@
       badge.classList.add("badge--live");
     }
     el.classList.add("is-live");
+    // 直近の得点者を写真付きで1行だけ出す
+    var last = g.goals && g.goals.length ? g.goals[g.goals.length - 1] : null;
+    var line = el.querySelector(".live-last");
+    if (last) {
+      if (!line) { line = document.createElement("div"); line.className = "live-last"; el.appendChild(line); }
+      line.innerHTML = faceHTML(el, last) + "<span><small>GOAL " + esc(last.p) + "P " + esc(last.time) + "</small>" +
+        esc(last.teamShort) + " #" + esc(last.g) + " " + esc(last.gName || "") + "</span>";
+    } else if (line) {
+      line.remove();
+    }
   }
 
   function paintGoals(box, g) {
@@ -45,7 +66,7 @@
     }
     var rows = g.goals.map(function (x) {
       var assists = [x.a1 && ("#" + x.a1 + " " + (x.a1Name || "")), x.a2 && ("#" + x.a2 + " " + (x.a2Name || ""))].filter(Boolean);
-      return '<li><span class="t">' + esc(x.p) + "P " + esc(x.time) + "</span>" +
+      return '<li><span class="t">' + esc(x.p) + "P " + esc(x.time) + "</span>" + faceHTML(box, x) +
         '<span class="d"><span class="tm">' + esc(x.teamShort) + "</span><b>#" + esc(x.g) + " " + esc(x.gName || "") + "</b>" +
         (assists.length ? "<small>A " + esc(assists.join("、")) + "</small>" : "") +
         (x.gs && x.gs !== "EQ" ? '<span class="gs">' + esc(x.gs) + "</span>" : "") +
