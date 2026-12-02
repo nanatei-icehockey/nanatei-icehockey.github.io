@@ -174,6 +174,84 @@ function persist() {
   if (!S) return;
   S.updated = new Date().toISOString();
   try { localStorage.setItem(KEY(S.gameId), JSON.stringify(S)); } catch (e) { toast("この端末に保存できませんでした"); }
+  queueSync(S.gameId);
+}
+
+/* ============================================================== 速報の送信（入力のたびにサイトへ） */
+// 受け取り役（Google Apps Script）に、その試合の最新の内容をまるごと送る。
+// 送れなかった試合は「未送信」として覚えておき、電波が戻ったら送り直す
+const SYNC = { pending: new Set(JSON.parse(localStorage.getItem("nanatei-unsent") || "[]")), timer: null, state: "", at: "" };
+const passcode = () => { try { return localStorage.getItem("nanatei-passcode") || ""; } catch (e) { return ""; } };
+function saveUnsent() { try { localStorage.setItem("nanatei-unsent", JSON.stringify([...SYNC.pending])); } catch (e) {} }
+function queueSync(id) {
+  if (!DATA.endpoint) return;
+  SYNC.pending.add(id); saveUnsent();
+  clearTimeout(SYNC.timer); SYNC.timer = setTimeout(flushSync, 1500);
+}
+async function flushSync() {
+  if (!DATA.endpoint || !SYNC.pending.size) return;
+  if (!passcode()) { SYNC.state = "nokey"; header(); return; }
+  for (const id of [...SYNC.pending]) {
+    const st = id === (S && S.gameId) ? S : load(id);
+    // 開いただけでまだ何も入っていない試合は送らない（サイトに「LIVE 0-0」と出てしまうため）
+    if (!st || !started(st)) { SYNC.pending.delete(id); saveUnsent(); continue; }
+    SYNC.state = "sending"; header();
+    try {
+      const r = await fetch(DATA.endpoint, {
+        method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ key: passcode(), gameId: id, updated: st.updated, status: st.status, summary: liveSummary(st), full: st }),
+      });
+      const res = await r.json();
+      if (res.error === "bad_key") { SYNC.state = "badkey"; header(); return; }
+      if (!res.ok) throw new Error(res.error || "failed");
+      SYNC.pending.delete(id); saveUnsent();
+      SYNC.state = "sent"; SYNC.at = new Date().toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    } catch (e) {
+      SYNC.state = "offline"; header();
+      clearTimeout(SYNC.timer); SYNC.timer = setTimeout(flushSync, 15000);
+      return;
+    }
+  }
+  header();
+}
+window.addEventListener("online", flushSync);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) flushSync(); });
+// サイトに出す要約。氏名もここで付けて送る（サイト側は名簿を持たなくてよい）
+function liveSummary(st) {
+  const el = (p, c) => (p - 1) * PERIOD_SEC + (PERIOD_SEC - parseClock(c));
+  const nm = (team, no) => { if (!no) return ""; const p = st[team].roster.find(x => x.no === no && x.dressed) || st[team].roster.find(x => x.no === no); return p ? p.name : ""; };
+  const goals = [...st.goals].sort((a, b) => el(a.p, a.clock) - el(b.p, b.clock));
+  const run = { A: 0, B: 0 };
+  const events = [...st.goals, ...st.pens, ...(st.gk.A || []), ...(st.gk.B || [])];
+  return {
+    score: [st.goals.filter(g => g.team === "A").length, st.goals.filter(g => g.team === "B").length],
+    period: events.length ? Math.max(...events.map(x => +x.p || 1)) : 1,
+    goals: goals.map(g => {
+      run[g.team]++;
+      return { p: g.p, time: fmt(el(g.p, g.clock)), team: g.team, teamShort: DATA.short[st[g.team].name] || st[g.team].name,
+               g: g.g, gName: nm(g.team, g.g), a1: g.a1, a1Name: nm(g.team, g.a1), a2: g.a2, a2Name: nm(g.team, g.a2),
+               gs: g.gs, running: `${run.A}-${run.B}` };
+    }),
+  };
+}
+function started(st) {
+  return st.status === "done" || st.goals.length || st.pens.length || (st.gk.A || []).length || (st.gk.B || []).length
+    || [...st.sog.A, ...st.sog.B].some(Boolean);
+}
+// 入力を全部消したときは、サイトの速報も取り消す
+function sendDeleted(id) {
+  if (!DATA.endpoint || !passcode()) return;
+  fetch(DATA.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ key: passcode(), gameId: id, updated: new Date().toISOString(), status: "deleted", summary: {}, full: {} }) }).catch(() => {});
+}
+function syncLabel() {
+  if (!DATA.endpoint) return "";
+  if (SYNC.state === "nokey") return "　● 合言葉が未設定のため、サイトに送れていません";
+  if (SYNC.state === "badkey") return "　● 合言葉が違います（試合一覧の下で直してください）";
+  if (SYNC.state === "offline") return `　● 未送信${SYNC.pending.size}件（電波待ち。つながると自動で送ります）`;
+  if (SYNC.state === "sending") return "　● 送信中…";
+  if (SYNC.state === "sent") return `　● サイトに送信済み ${SYNC.at}`;
+  return "";
 }
 function rememberOfficial(name) {
   if (!name) return;
@@ -274,7 +352,7 @@ function header() {
   }
   const sc = score();
   $("#ttl").textContent = `${S.gameId}　${short(S.A.name)} vs ${short(S.B.name)}`;
-  $("#sub").textContent = S.status === "done" ? "完了済み（直すと再度「完了」が必要です）" : "入力内容はこの端末に自動保存されます";
+  $("#sub").textContent = (S.status === "done" ? "完了済み（直すと再度「完了」が必要です）" : "入力内容はこの端末に自動保存されます") + syncLabel();
   $("#hscore").textContent = `${sc.A} - ${sc.B}`;
   $("#back").classList.remove("hidden"); $("#hscore").classList.remove("hidden"); $("#tabs").classList.remove("hidden");
   document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
@@ -302,6 +380,11 @@ function gameListHTML() {
     html += `<button class="game-item" data-id="${esc(g.id)}"><span class="gid">${esc(g.id)}</span>
       <span class="vs">${esc(short(g.home))} vs ${esc(short(g.away))}<small>${esc(g.time || "時刻未定")} ${esc(g.round)}${esc(sc)}</small></span>${label}</button>`;
   });
+  if (DATA.endpoint) html += `<div class="card"><h2>サイトへの速報送信</h2>
+    <p class="note">運営から聞いた合言葉を入れてください。入力した得点などが、すぐにサイトに表示されます。</p>
+    <div class="row" style="margin-top:8px"><input class="txt grow" id="pass" type="password" autocomplete="off" value="${esc(passcode())}" placeholder="合言葉">
+    <button class="btn pri" id="pass-save">保存</button></div>
+    ${SYNC.pending.size ? `<p class="warn" style="margin-top:6px">未送信の試合が${SYNC.pending.size}件あります</p>` : ""}</div>`;
   html += `<div class="card"><h2>別の端末のデータを開く</h2><p class="note">「⑥完了」で保存した結果データ（.json）を読み込むと、この端末で続きを入力できます。</p>
     <input type="file" id="imp" accept=".json,application/json" style="margin-top:8px"></div>`;
   return html;
@@ -311,6 +394,10 @@ function bindList() {
     const g = DATA.games.find(x => x.id === b.dataset.id);
     S = load(g.id) || newState(g); tab = S.status === "done" ? "finish" : "info"; persist(); render();
   });
+  if ($("#pass-save")) $("#pass-save").onclick = () => {
+    try { localStorage.setItem("nanatei-passcode", $("#pass").value.trim()); } catch (e) {}
+    SYNC.state = ""; toast("合言葉を保存しました"); flushSync(); render();
+  };
   $("#imp").onchange = async e => {
     const f = e.target.files[0]; if (!f) return;
     try {
@@ -688,7 +775,7 @@ function bindFinish() {
   };
   $("#reset").onclick = () => {
     if (!confirm(`${S.gameId} の入力をこの端末から全部消します。元に戻せません。よろしいですか？`)) return;
-    localStorage.removeItem(KEY(S.gameId)); S = null; render();
+    localStorage.removeItem(KEY(S.gameId)); SYNC.pending.delete(S.gameId); saveUnsent(); sendDeleted(S.gameId); S = null; render();
   };
 }
 
