@@ -903,3 +903,166 @@ a.stat-row:hover .stat-name { color: var(--navy); text-decoration: underline; }
 .live-list small { display: block; color: var(--ink-mid); font-size: 12px; }
 .live-list .gs { font-size: 11px; font-weight: 700; color: var(--gold); margin-left: 6px; }
 .live-list .s { font-family: "Montserrat", sans-serif; font-weight: 700; color: var(--navy); }
+
+
+/* ============================================================ オールスターマッチ（allstar.html）
+   特設サイト風の3列レイアウト: 左にエンブレム（固定）/ 中央にスマホ幅の本文 / 右にメニュー（固定）。
+   色はサイト共通の紺と金。 */
+
+.page-allstar { --asx-gold: #c6a85c; --asx-gold-deep: #a28f54; --asx-ink: #14213d; --asx-a: #1d8fd8; --asx-b: #d6343f; }
+.page-allstar .site-footer { margin-top: 0; }
+
+.asx {
+  display: grid; grid-template-columns: 1fr minmax(0, 520px) 1fr; align-items: start;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(198,168,92,0.10), transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(20,33,61,0.08), transparent 45%),
+    repeating-linear-gradient(135deg, rgba(20,33,61,0.035) 0 2px, transparent 2px 18px),
+    #f5f2ea;
+}
+
+/* --- 左: エンブレム --- */
+.asx-left { position: sticky; top: 72px; height: calc(100vh - 72px); display: flex; align-items: center; justify-content: center; padding: 24px; }
+.asx-left-in { text-align: center; max-width: 320px; }
+.asx-left .asx-emblem { width: min(240px, 18vw); height: auto; filter: drop-shadow(0 18px 30px rgba(20,33,61,0.25)); }
+.asx-left-title { margin-top: 22px; font-size: clamp(22px, 2.4vw, 34px); font-weight: 700; letter-spacing: 0.06em; color: var(--asx-ink); line-height: 1.1; }
+.asx-left-sub { margin-top: 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; color: var(--asx-gold-deep); }
+.asx-left-date { margin-top: 22px; font-size: 26px; font-weight: 700; color: var(--asx-ink); letter-spacing: 0.04em; }
+.asx-left-date small { font-size: 12px; letter-spacing: 0.2em; color: var(--asx-gold-deep); margin-left: 4px; }
+.asx-left-venue { font-size: 13px; color: var(--ink-mid); margin-top: 4px; letter-spacing: 0.08em; }
+
+/* --- 右: メニュー --- */
+.asx-right { position: sticky; top: 72px; height: calc(100vh - 72px); display: flex; align-items: center; padding: 24px 32px; }
+.asx-right ul { list-style: none; display: grid; gap: 4px; }
+.asx-right a { display: flex; align-items: center; gap: 12px; padding: 9px 4px; font-size: 14px; font-weight: 700; color: var(--asx-ink); letter-spacing: 0.04em; transition: color .2s, transform .2s; }
+.asx-right a:hover { color: var(--asx-gold-deep); transform: translateX(4px); }
+.asx-right .asx-ico { width: 22px; height: 22px; color: var(--asx-gold-deep); }
+
+.asx-ico { display: inline-flex; width: 26px; height: 26px; flex: none; }
+.asx-ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* --- 中央: 本文 --- */
+.asx-main { background: #fff; min-height: 100vh; box-shadow: 0 0 60px rgba(20,33,61,0.12); position: relative; }
+
+.asx-kv { position: relative; aspect-ratio: 4 / 5; overflow: hidden; isolation: isolate; background: var(--asx-ink); }
+.asx-kv-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; animation: asx-zoom 16s ease-out both; }
+@keyframes asx-zoom { from { transform: scale(1.15); } to { transform: scale(1); } }
+.asx-kv::after { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(20,33,61,0.25) 0%, rgba(20,33,61,0.10) 35%, rgba(20,33,61,0.92) 100%); }
+.asx-kv-in { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 28px 34px; text-align: center; color: #fff; }
+.asx-emblem--kv { width: 110px; height: auto; filter: drop-shadow(0 10px 24px rgba(0,0,0,0.45)); }
+.asx-kv-title { margin-top: 14px; font-size: 54px; font-weight: 700; line-height: 0.95; letter-spacing: 0.02em; text-shadow: 0 6px 30px rgba(0,0,0,0.5); }
+.asx-kv-sub { margin-top: 12px; font-size: 14px; font-weight: 700; letter-spacing: 0.14em; color: var(--asx-gold); }
+
+.asx-when { display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; padding: 26px 24px; background: var(--asx-ink); color: #fff; }
+.asx-day { width: 96px; height: 96px; border-radius: 50%; background: var(--asx-gold); color: var(--asx-ink); display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 0 0 4px var(--asx-ink), 0 0 0 5px var(--asx-gold); }
+.asx-day span { font-size: 9px; font-weight: 700; letter-spacing: 0.2em; }
+.asx-day b { font-size: 26px; font-weight: 700; line-height: 1.05; }
+.asx-when dl { display: grid; gap: 8px; }
+.asx-when dl div { display: grid; grid-template-columns: 52px 1fr; align-items: baseline; }
+.asx-when dt { font-size: 10px; font-weight: 600; letter-spacing: 0.2em; color: var(--asx-gold); }
+.asx-when dd { font-size: 14px; font-weight: 700; }
+.asx-when dd a { font-size: 11px; font-weight: 400; color: rgba(255,255,255,0.7); border-bottom: 1px solid rgba(255,255,255,0.4); margin-left: 6px; }
+
+.asx-count { padding: 18px 24px 22px; background: #0f1a31; color: #fff; text-align: center; }
+.asx-count p { font-size: 10px; font-weight: 600; letter-spacing: 0.26em; color: var(--asx-gold); }
+.asx-count div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+.asx-count span { display: flex; flex-direction: column; align-items: center; padding: 10px 4px 8px; border: 1px solid rgba(198,168,92,0.35); font-family: "Montserrat", sans-serif; font-size: 9px; letter-spacing: 0.2em; color: rgba(255,255,255,0.6); }
+.asx-count b { font-size: 28px; font-weight: 700; color: #fff; line-height: 1; margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+
+/* 写真タイル */
+.asx-tiles { display: grid; gap: 10px; padding: 18px 14px; background: var(--asx-ink); }
+.asx-tiles-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.asx-tile { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; isolation: isolate; color: #fff; }
+.asx-tiles-2 .asx-tile { aspect-ratio: 4 / 3; }
+.asx-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .5s; }
+.asx-tile::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(12,20,38,0.58); transition: background .3s; }
+.asx-tile:hover img { transform: scale(1.06); }
+.asx-tile:hover::after { background: rgba(12,20,38,0.40); }
+.asx-tile-in { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 4px; }
+.asx-tile .asx-ico { width: 30px; height: 30px; color: var(--asx-gold); margin-bottom: 4px; }
+.asx-tile-jp { font-size: 20px; font-weight: 700; letter-spacing: 0.12em; }
+.asx-tiles-2 .asx-tile-jp { font-size: 15px; }
+.asx-tile-en { font-size: 10px; font-weight: 600; letter-spacing: 0.26em; color: rgba(255,255,255,0.75); }
+.asx-tile--big .asx-tile-in::before, .asx-tile--big .asx-tile-in::after { content: ""; position: absolute; left: 14px; right: 14px; height: 1px; background: rgba(198,168,92,0.55); }
+.asx-tile--big .asx-tile-in::before { top: 14px; }
+.asx-tile--big .asx-tile-in::after { bottom: 14px; }
+
+/* 本文セクション */
+.asx-sec { padding: 48px 24px; border-top: 1px solid var(--line); }
+.asx-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.3em; color: var(--asx-gold-deep); display: flex; align-items: center; gap: 10px; }
+.asx-kicker::before { content: ""; width: 22px; height: 2px; background: var(--asx-gold); }
+.asx-h2 { font-size: 24px; font-weight: 700; letter-spacing: 0.08em; margin-top: 8px; color: var(--asx-ink); }
+.asx-text { margin-top: 18px; font-size: 14px; line-height: 2; color: var(--ink-mid); }
+
+.asx-vs { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-top: 18px; }
+.asx-vs > div { padding: 22px 12px; color: #fff; text-align: center; display: flex; flex-direction: column; gap: 4px; }
+.asx-vs-a { background: linear-gradient(135deg, #0f4c81, var(--asx-a)); clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%); }
+.asx-vs-b { background: linear-gradient(225deg, #7d1820, var(--asx-b)); clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%); }
+.asx-vs span { font-size: 10px; font-weight: 600; letter-spacing: 0.24em; opacity: 0.85; }
+.asx-vs b { font-size: 22px; font-weight: 700; letter-spacing: 0.08em; }
+.asx-vs i { font-style: italic; font-weight: 700; font-size: 28px; color: var(--asx-gold-deep); padding: 0 4px; }
+
+/* 出場選手 */
+.asx-tabs { display: grid; grid-template-columns: 1fr 1fr; margin-top: 22px; border: 1px solid var(--line); }
+.asx-tab { padding: 14px 8px; background: #fff; border: 0; cursor: pointer; font-family: inherit; font-size: 15px; font-weight: 700; color: var(--ink-weak); display: flex; flex-direction: column; align-items: center; gap: 2px; transition: background .2s, color .2s; }
+.asx-tab span { font-size: 9px; letter-spacing: 0.24em; }
+.asx-tab--a.is-on { background: var(--asx-a); color: #fff; }
+.asx-tab--b.is-on { background: var(--asx-b); color: #fff; }
+.asx-panel { margin-top: 0; }
+/* 出場選手: 金色の地に写真、下に名前と大学（B.LEAGUE の選手紹介のような並べ方） */
+#roster { background: #d9bd64; border-top: 0; }
+#roster .asx-kicker { color: var(--asx-ink); }
+#roster .asx-kicker::before { background: var(--asx-ink); }
+#roster .asx-tabs { border-color: rgba(20,33,61,0.25); }
+#roster .asx-tab { background: rgba(255,255,255,0.35); color: rgba(20,33,61,0.6); }
+#roster .asx-tab--a.is-on { background: var(--asx-a); color: #fff; }
+#roster .asx-tab--b.is-on { background: var(--asx-b); color: #fff; }
+.asx-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+.asx-card { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 26px 0 22px; border-bottom: 1px solid rgba(20,33,61,0.22); color: var(--asx-ink); }
+.asx-card-photo { display: block; width: 82%; aspect-ratio: 4 / 5; overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%); mask-image: linear-gradient(180deg, #000 72%, transparent 100%); }
+.asx-card-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .4s; }
+.asx-card:hover .asx-card-photo img { transform: scale(1.04); }
+.asx-noface { display: flex; align-items: center; justify-content: center; height: 100%; font-size: 48px; font-weight: 700; color: rgba(20,33,61,0.25); background: rgba(255,255,255,0.25); }
+.asx-card-name { margin-top: 10px; font-size: 17px; font-weight: 700; letter-spacing: 0.06em; display: inline-flex; align-items: center; gap: 6px; }
+.asx-card-role { width: 20px; height: 20px; border-radius: 50%; background: var(--asx-ink); color: #fff; font-size: 10px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+.asx-card-univ { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 12px; font-weight: 700; text-align: left; line-height: 1.5; }
+.asx-card-univ small { font-size: 10px; letter-spacing: 0.16em; opacity: 0.75; }
+.asx-card-logo { width: 30px; height: 30px; object-fit: contain; flex: none; }
+#roster .asx-tba { border-color: rgba(20,33,61,0.35); color: var(--asx-ink); margin-top: 16px; }
+.asx-tba { padding: 44px 16px; text-align: center; border: 1px dashed var(--line-strong); color: var(--ink-mid); font-size: 13px; }
+.asx-tba .en { font-size: 18px; font-weight: 700; letter-spacing: 0.3em; color: var(--asx-ink); margin-bottom: 8px; }
+
+/* 配信 */
+.asx-sec--live { background: var(--asx-ink); color: #fff; border-top: 0; }
+.asx-sec--live .asx-h2 { color: #fff; }
+.asx-sec--live .asx-text { color: rgba(255,255,255,0.72); }
+.asx-btn { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 24px; padding: 16px; background: var(--asx-gold); color: var(--asx-ink); font-weight: 700; letter-spacing: 0.08em; font-size: 14px; transition: filter .2s; }
+.asx-btn::after { content: "→"; font-family: "Montserrat", sans-serif; }
+.asx-btn:hover { filter: brightness(1.08); }
+
+/* パートナー */
+.asx-sec--partners { display: grid; gap: 30px; text-align: center; }
+.asx-partner p { font-size: 11px; font-weight: 700; letter-spacing: 0.26em; color: var(--asx-ink); }
+.asx-partner-logos { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 28px; margin-top: 12px; }
+.asx-partner-logos img { height: 40px; width: auto; max-width: 200px; object-fit: contain; }
+.asx-partner--1 .asx-partner-logos img { height: 58px; max-width: 260px; }
+.asx-partner-logos span { font-weight: 700; }
+
+/* 画面下に固定のボタン（中央の列の幅） */
+.asx-cta { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 16px; background: var(--asx-gold); color: var(--asx-ink); font-size: 15px; font-weight: 700; letter-spacing: 0.1em; box-shadow: 0 -8px 24px rgba(20,33,61,0.18); }
+.asx-cta .asx-ico { width: 22px; height: 22px; }
+.asx-cta:hover { filter: brightness(1.06); }
+
+@media (max-width: 1100px) {
+  .asx { grid-template-columns: 1fr minmax(0, 560px) 1fr; }
+  .asx-left, .asx-right { display: none; }
+  .asx-main { grid-column: 2; }
+}
+@media (max-width: 600px) {
+  .asx { display: block; background: #fff; }
+  .asx-main { box-shadow: none; }
+  .asx-kv-title { font-size: 46px; }
+}
+@media (prefers-reduced-motion: reduce) { .asx-kv-photo { animation: none; } }
