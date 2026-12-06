@@ -1024,6 +1024,13 @@ a.stat-row:hover .stat-name { color: var(--navy); text-decoration: underline; }
   -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%); mask-image: linear-gradient(180deg, #000 72%, transparent 100%); }
 .asx-card-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .4s; }
 .asx-card:hover .asx-card-photo img { transform: scale(1.04); }
+/* 背景を抜いた写真：枠いっぱいに、後ろに大きな背番号を透かす */
+.asx-card.is-cut .asx-card-photo { position: relative; width: 92%; overflow: visible; margin-bottom: -8%;
+  -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent 100%); mask-image: linear-gradient(180deg, #000 88%, transparent 100%); }
+.asx-card.is-cut .asx-card-photo::before { content: attr(data-num); position: absolute; left: 2%; top: 2%; text-align: left;
+  font-family: "Montserrat", sans-serif; font-weight: 800; font-style: italic; font-size: clamp(84px, 14vw, 140px); line-height: 1;
+  color: rgba(255,255,255,0.32); letter-spacing: -0.02em; pointer-events: none; }
+.asx-card.is-cut .asx-card-photo img { position: relative; object-fit: contain; object-position: bottom center; transform-origin: bottom center; }
 .asx-noface { display: flex; align-items: center; justify-content: center; height: 100%; font-size: 48px; font-weight: 700; color: rgba(20,33,61,0.25); background: rgba(255,255,255,0.25); }
 .asx-card-name { margin-top: 10px; font-size: 17px; font-weight: 700; letter-spacing: 0.06em; display: inline-flex; align-items: center; gap: 6px; }
 .asx-card-role { width: 20px; height: 20px; border-radius: 50%; background: var(--asx-ink); color: #fff; font-size: 10px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
