@@ -1,1 +1,257 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>使い方 | ゲームシート入力</title></head><body style="font-family:sans-serif;padding:24px">マニュアルを準備中です。<a href="./">入力画面にもどる</a></body></html>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>使い方 | ゲームシート入力 | 第73回 七大戦 アイスホッケー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root { --navy: #1b2a4a; --gold: #a28f54; --red: #c8102e; --ink: #14171f; --mid: #5a606e; --line: #e2e2de; --bg: #f6f6f3; --white: #fff; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { font-family: "Noto Sans JP", sans-serif; color: var(--ink); background: var(--bg); font-size: 15px; line-height: 1.75; padding-bottom: 48px; }
+header { background: var(--navy); color: #fff; padding: 18px 16px 16px; }
+header .eyebrow { font-family: "Montserrat", sans-serif; font-size: 11px; letter-spacing: .16em; color: var(--gold); }
+header h1 { font-size: 20px; margin-top: 4px; line-height: 1.4; }
+header p { font-size: 13px; opacity: .8; margin-top: 4px; }
+main { max-width: 640px; margin: 0 auto; padding: 16px; }
+.card { background: var(--white); border: 1px solid var(--line); border-radius: 10px; padding: 18px 16px; margin-bottom: 16px; }
+.card.alert { border: 2px solid var(--red); }
+.card.key { border: 2px solid var(--gold); }
+h2 { font-size: 17px; line-height: 1.45; display: flex; gap: 10px; align-items: baseline; margin-bottom: 10px; }
+h2 .no { font-family: "Montserrat", sans-serif; color: var(--gold); font-size: 15px; flex: none; }
+h3 { font-size: 15px; margin: 14px 0 6px; }
+p + p { margin-top: 8px; }
+ol, ul { padding-left: 1.3em; }
+li { margin: 4px 0; }
+b.hl { background: linear-gradient(transparent 60%, #f3e6bd 60%); }
+.warn { color: var(--red); font-weight: 700; }
+.note { font-size: 13px; color: var(--mid); }
+.tag { display: inline-block; font-size: 12px; font-weight: 700; border: 1px solid var(--navy); border-radius: 4px; padding: 0 6px; margin: 0 2px; white-space: nowrap; }
+figure { margin: 12px auto 4px; max-width: 280px; }
+figure img { width: 100%; display: block; border: 1px solid #cfcfca; border-radius: 12px; box-shadow: 0 6px 18px rgba(18,29,52,.10); }
+figcaption { font-size: 12px; color: var(--mid); text-align: center; margin-top: 6px; }
+.toc { list-style: none; padding: 0; counter-reset: toc; }
+.toc li { margin: 0; border-top: 1px solid var(--line); }
+.toc li:first-child { border-top: 0; }
+.toc a { display: flex; gap: 10px; padding: 10px 2px; color: var(--ink); text-decoration: none; font-weight: 500; }
+.toc a span { font-family: "Montserrat", sans-serif; color: var(--gold); width: 24px; flex: none; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 6px; }
+th, td { border-bottom: 1px solid var(--line); padding: 7px 4px; text-align: left; vertical-align: top; }
+th { white-space: nowrap; color: var(--navy); width: 4.5em; }
+.btn { display: block; text-align: center; background: var(--navy); color: #fff; text-decoration: none; font-weight: 700; border-radius: 8px; padding: 13px; margin-top: 12px; }
+.btn.line { background: #fff; color: var(--navy); border: 1px solid var(--navy); }
+.faq dt { font-weight: 700; margin-top: 12px; }
+.faq dt:first-child { margin-top: 0; }
+.faq dd { margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">SCORESHEET MANUAL</p>
+  <h1>ゲームシート入力 使い方<br>（スコアラー向け）</h1>
+  <p>第73回 七大戦 アイスホッケー</p>
+</header>
+
+<main>
+
+  <div class="card">
+    <p>試合中にスマホで得点や反則を入れると、<b class="hl">その場でホームページに速報が出て</b>、試合後に<b class="hl">公式ゲームシート（PDF）</b>が作れます。紙のシートと同じ内容を、スマホで入力するイメージです。</p>
+    <h3>用意するもの</h3>
+    <ul>
+      <li>スマホ（充電しておいてください）</li>
+      <li>運営から LINE で届く<b>リンク</b>と<b>合言葉</b></li>
+    </ul>
+    <a class="btn" href="./">入力画面を開く</a>
+  </div>
+
+  <div class="card">
+    <h2>もくじ</h2>
+    <ul class="toc">
+      <li><a href="#s0"><span>0</span>LINE のリンクは Safari / Chrome で開く</a></li>
+      <li><a href="#s1"><span>1</span>合言葉を入れる（最初の1回だけ）</a></li>
+      <li><a href="#s2"><span>2</span>試合を選ぶ・試合情報</a></li>
+      <li><a href="#s3"><span>3</span>出場メンバーを選ぶ</a></li>
+      <li><a href="#s4"><span>4</span>先発GKを登録する</a></li>
+      <li><a href="#s5"><span>5</span>得点を入れる</a></li>
+      <li><a href="#s6"><span>6</span>反則を入れる</a></li>
+      <li><a href="#s7"><span>7</span>シュート数・GK交代・タイムアウト</a></li>
+      <li><a href="#s8"><span>8</span>試合が終わったら（完了・PDF）</a></li>
+      <li><a href="#s9"><span>9</span>困ったとき</a></li>
+    </ul>
+  </div>
+
+  <!-- 0 -->
+  <div class="card alert" id="s0">
+    <h2><span class="no">0</span>LINE のリンクは、Safari / Chrome で開く</h2>
+    <p class="warn">LINE の中の画面のまま入力しないでください。</p>
+    <p>LINE の中で開くと、入力した内容が消えたり、PDF が保存できなかったりします。必ずスマホのブラウザ（iPhone は Safari、Android は Chrome）で開いてください。</p>
+    <h3>iPhone</h3>
+    <ol>
+      <li>LINE のリンクをタップ</li>
+      <li>LINE の中で開いたら、画面の右下（または右上）の <span class="tag">…</span> か共有ボタンを押す</li>
+      <li><b>「Safariで開く」</b>を選ぶ</li>
+    </ol>
+    <h3>Android</h3>
+    <ol>
+      <li>LINE のリンクをタップ</li>
+      <li>右上の <span class="tag">︙</span> を押す</li>
+      <li><b>「ブラウザで開く」</b>（または「他のアプリで開く」→ Chrome）を選ぶ</li>
+    </ol>
+    <p class="note">送られたリンクは、多くの場合は自動で Safari / Chrome に切り替わります。切り替わらずに、入力画面の一番上に赤い枠で「LINE の中で開いています」と出たときは、上の手順で開き直してください。</p>
+    <h3>次から開くときは</h3>
+    <p>毎回<b>同じブラウザ</b>で開いてください。入力した内容はそのブラウザに保存されます。Safari のブックマークに入れておくと便利です。</p>
+    <p class="note">「ホーム画面に追加」した場合は、そのあとはずっとホーム画面のアイコンから開いてください。iPhone では、Safari とホーム画面のアイコンとで、保存される場所が別々になります。</p>
+  </div>
+
+  <!-- 1 -->
+  <div class="card key" id="s1">
+    <h2><span class="no">1</span>合言葉を入れる（最初の1回だけ）</h2>
+    <ol>
+      <li>入力画面を開くと、上に<b>「最初に：合言葉を入れてください」</b>が出ます</li>
+      <li>運営から LINE で届いた合言葉を入れて<b>「保存」</b></li>
+    </ol>
+    <p>これで、入力した得点などがホームページに自動で送られるようになります。合言葉は、スマホが覚えるので次からは不要です。</p>
+    <figure><img src="manual/01_list.jpg" alt="入力画面の最初の画面" loading="lazy"><figcaption>最初の画面。合言葉の欄と、試合の一覧</figcaption></figure>
+    <p class="note">合言葉は運営とスコアラーだけのものです。ほかの人には教えないでください。</p>
+  </div>
+
+  <!-- 2 -->
+  <div class="card" id="s2">
+    <h2><span class="no">2</span>試合を選ぶ・試合情報</h2>
+    <ol>
+      <li>一覧から担当する試合（例：<b>G01 阪大 vs 東北大</b>）を押す</li>
+      <li>「①試合情報」が開きます。日付・開始時刻・会場・両チームの監督名は、<b>はじめから入っています</b></li>
+      <li>審判やオフィシャルの名前は、分かる範囲で入れてください（あとからでも入れられます）</li>
+      <li><b>終了時刻</b>は試合が終わってから入れます</li>
+    </ol>
+    <figure><img src="manual/02_info.jpg" alt="試合情報の画面" loading="lazy"><figcaption>①試合情報。下のボタンで①〜⑥を行き来します</figcaption></figure>
+    <p>画面の下にある <span class="tag">①試合情報</span><span class="tag">②メンバー</span><span class="tag">③得点</span><span class="tag">④反則</span><span class="tag">⑤GK・SOG</span><span class="tag">⑥完了</span> を押すと、それぞれの画面に移ります。</p>
+  </div>
+
+  <!-- 3 -->
+  <div class="card" id="s3">
+    <h2><span class="no">3</span>出場メンバーを選ぶ（試合開始前に）</h2>
+    <ol>
+      <li><span class="tag">②メンバー</span>を押す</li>
+      <li>上の <b>A（ホーム）</b>・<b>B（ビジター）</b>を切り替えながら、<b>試合に出る選手にチェック</b>を入れる</li>
+      <li>右のプルダウンで、ポジション（GK・DF・FW）と <b>C / A</b>（キャプテン・アシスタント）を直せます。主将・副将ははじめから付いています</li>
+      <li>名簿にいない選手は、一番下の「名簿にいない選手を追加」で背番号と氏名を入れて追加</li>
+    </ol>
+    <figure><img src="manual/03_members.jpg" alt="出場メンバーの画面" loading="lazy"><figcaption>②メンバー。チェックを入れた選手が、得点や反則の入力に出てきます</figcaption></figure>
+    <p class="note">メンバー表（紙）と見比べながら選んでください。「全員チェック」を押してから、出ない選手のチェックを外すと早いです。</p>
+  </div>
+
+  <!-- 4 -->
+  <div class="card" id="s4">
+    <h2><span class="no">4</span>先発GKを登録する（試合開始前に）</h2>
+    <ol>
+      <li><span class="tag">⑤GK・SOG</span>を押す</li>
+      <li>各チームの<b>「＋ 先発GKを登録」</b>を押し、先発するGKの番号を選んで保存（時間は「1P 15:00」のままでOK）</li>
+    </ol>
+    <p>GKの出場時間や失点は、これをもとに自動で計算されます。</p>
+  </div>
+
+  <!-- 5 -->
+  <div class="card" id="s5">
+    <h2><span class="no">5</span>得点を入れる</h2>
+    <ol>
+      <li><span class="tag">③得点</span>を押し、<b>「＋ ○○ の得点」</b>（点を取ったチーム）を押す</li>
+      <li><b>ピリオド</b>を選ぶ</li>
+      <li><b>タイマーの残り時間</b>を入れる<br><span class="note">スコアボードの時計に出ている残り時間を、そのまま入れてください。数字だけ打てば「12:34」の形になります。下に「シートには通算○○と記入されます」と出ます</span></li>
+      <li><b>得点者（G）</b>の番号を押す</li>
+      <li><b>アシスト（A1・A2）</b>の番号を押す。アシストがなければ「なし」のまま</li>
+      <li><b>状況</b>を選ぶ（ふつうは「EQ 同数」のまま）</li>
+      <li>一番下の<b>「保存」</b></li>
+    </ol>
+    <figure><img src="manual/04_goal_top.jpg" alt="得点の入力（上半分）" loading="lazy"><figcaption>チーム・ピリオド・残り時間・得点者・アシストを選ぶ</figcaption></figure>
+    <figure><img src="manual/05_goal_bottom.jpg" alt="得点の入力（下半分）" loading="lazy"><figcaption>下にスクロールして、状況を選んで「保存」</figcaption></figure>
+    <h3>「状況」の選び方</h3>
+    <table>
+      <tr><th>EQ</th><td>同じ人数のときの得点（ふつうはこれ）</td></tr>
+      <tr><th>+1 / +2</th><td>相手が反則で1人（2人）少ないときの得点（パワープレー）</td></tr>
+      <tr><th>-1 / -2</th><td>こちらが1人（2人）少ないときの得点（ショートハンド）</td></tr>
+      <tr><th>EN</th><td>相手のゴールにGKがいないときの得点（エンプティネット）</td></tr>
+      <tr><th>PS</th><td>ペナルティショットでの得点</td></tr>
+    </table>
+    <figure><img src="manual/06_goals.jpg" alt="得点の一覧" loading="lazy"><figcaption>入れた得点は時刻順に並びます。間違えたら「修正」</figcaption></figure>
+    <p>保存すると、画面上のスコアが変わり、<b>「● サイトに送信済み」</b>と出ます。これでホームページに速報が出ています。</p>
+  </div>
+
+  <!-- 6 -->
+  <div class="card" id="s6">
+    <h2><span class="no">6</span>反則を入れる</h2>
+    <ol>
+      <li><span class="tag">④反則</span>を押し、<b>「＋ ○○ の反則」</b>（反則したチーム）を押す</li>
+      <li><b>ピリオド</b>と<b>タイマーの残り時間</b>を入れる</li>
+      <li>反則した<b>選手の番号</b>を押す。ベンチの反則（人数超過など）は <b>BP</b></li>
+      <li><b>分数</b>（2・5・10…）を選ぶ</li>
+      <li><b>反則名</b>を選ぶ（主なものは日本語付き）</li>
+      <li>「保存」</li>
+    </ol>
+    <figure><img src="manual/07_penalty.jpg" alt="反則の入力" loading="lazy"><figcaption>④反則。選手・分数・反則名を選んで保存</figcaption></figure>
+  </div>
+
+  <!-- 7 -->
+  <div class="card" id="s7">
+    <h2><span class="no">7</span>シュート数・GK交代・タイムアウト</h2>
+    <p><span class="tag">⑤GK・SOG</span>の画面で入れます。</p>
+    <h3>シュート数（SOG）</h3>
+    <p>シュートがゴールに飛んだら、そのチームのそのピリオドの <b>＋</b> を押します。押しすぎたら <b>－</b>。</p>
+    <h3>GK交代・エンプティネット</h3>
+    <p>「＋ GK交代・エンプティネット」を押し、<b>交代したときの残り時間</b>と、<b>新しく入ったGKの番号</b>を選んで保存。GKを下げて6人攻撃にしたときは<b>「なし（EN）」</b>を選びます。</p>
+    <h3>タイムアウト</h3>
+    <p>タイムアウトを取ったら、そのチームの「記録」を押して、ピリオドと残り時間を入れます。</p>
+    <figure><img src="manual/08_gk.jpg" alt="シュート数とGKの画面" loading="lazy"><figcaption>⑤GK・SOG。GKの出場時間と失点は自動で計算されます</figcaption></figure>
+  </div>
+
+  <!-- 8 -->
+  <div class="card" id="s8">
+    <h2><span class="no">8</span>試合が終わったら（完了・PDF）</h2>
+    <ol>
+      <li><span class="tag">①試合情報</span>で<b>終了時刻</b>を入れる</li>
+      <li><span class="tag">⑥完了</span>を押し、最終スコアと<b>「確認」</b>欄を見る。問題があれば赤字で出ます</li>
+      <li><b>審判に内容を確認してもらう</b></li>
+      <li><b>「完了してPDFを保存」</b>を押す</li>
+    </ol>
+    <figure><img src="manual/09_finish.jpg" alt="完了の画面" loading="lazy"><figcaption>⑥完了。確認してから「完了してPDFを保存」</figcaption></figure>
+    <p>「完了」を押すと、結果が確定としてホームページに送られ、数分で順位表や個人成績に反映されます。</p>
+    <h3>PDFの保存先</h3>
+    <ul>
+      <li><b>iPhone</b>：「ダウンロード」を押すと、「ファイル」アプリの「ダウンロード」フォルダに入ります</li>
+      <li><b>Android</b>：画面下の「ダウンロードしました」から開けます。あとからは「ファイル」アプリの「ダウンロード」</li>
+    </ul>
+    <p class="note">PDF がうまく保存できないときは、「印刷画面で開く」を押して「PDFとして保存」を選んでください。</p>
+  </div>
+
+  <!-- 9 -->
+  <div class="card" id="s9">
+    <h2><span class="no">9</span>困ったとき</h2>
+    <dl class="faq">
+      <dt>入力を間違えた</dt>
+      <dd>得点・反則の一覧で「修正」を押して直し、「保存」。消すときは「修正」の中の「削除」。</dd>
+      <dt>画面の上に「● 未送信（電波待ち）」と出る</dt>
+      <dd>電波が弱いだけです。入力はそのまま続けてください。つながると自動で送られます。</dd>
+      <dt>「● 合言葉が違います」と出る</dt>
+      <dd>左上の「‹」で一覧に戻り、合言葉を入れ直して「保存」。</dd>
+      <dt>画面を閉じた・電池が切れた</dt>
+      <dd>同じスマホの同じブラウザで開き直せば、入力は続きから残っています。</dd>
+      <dt>途中でスマホ（担当者）を交代したい</dt>
+      <dd>今のスマホで「⑥完了」の「結果データの控えを保存」→ そのファイルを次の人に送る → 次の人は一覧の一番下「別の端末のデータを開く」でそのファイルを選ぶ。</dd>
+      <dt>「完了」したあとに間違いに気づいた</dt>
+      <dd>直してから、もう一度「完了してPDFを保存」を押してください。順位表なども直した内容で入れ直されます。</dd>
+      <dt>それでも分からない</dt>
+      <dd>大会本部（杉本）に連絡してください。紙のシートにも記録してあれば、あとから直せます。</dd>
+    </dl>
+  </div>
+
+  <a class="btn" href="./">入力画面を開く</a>
+  <a class="btn line" href="#s0">いちばん上（LINE の開き方）に戻る</a>
+
+</main>
+</body>
+</html>
