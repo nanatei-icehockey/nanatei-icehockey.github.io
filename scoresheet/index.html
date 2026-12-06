@@ -373,12 +373,21 @@ function render() {
 function change(fn) { fn(); if (S.status === "done") S.status = "draft"; persist(); header(); }
 
 /* ============================================================== 試合一覧 */
+function passHTML() {
+  const set = !!passcode();
+  return `<div class="card"${set ? "" : ' style="border-color:var(--gold)"'}><h2>${set ? "サイトへの速報送信" : "最初に：合言葉を入れてください"}</h2>
+    <p class="note">運営から LINE で届いた合言葉を入れて「保存」を押してください。入力した得点などが、すぐにサイトに表示されます。${set ? "（保存済み）" : ""}</p>
+    <div class="row" style="margin-top:8px"><input class="txt grow" id="pass" type="password" autocomplete="off" value="${esc(passcode())}" placeholder="合言葉">
+    <button class="btn pri" id="pass-save">保存</button></div>
+    ${SYNC.pending.size ? `<p class="warn" style="margin-top:6px">未送信の試合が${SYNC.pending.size}件あります</p>` : ""}</div>`;
+}
 function gameListHTML() {
   let html = `<div class="card"><p class="note">入力する試合を選んでください。入力内容はこの端末のブラウザに自動で保存され、途中で閉じても続きから入力できます。</p>
     <a class="btn wide" href="manual.html" style="display:flex;align-items:center;justify-content:center;margin-top:10px;text-decoration:none">使い方（マニュアル）を見る</a></div>`;
   if (IN_LINE) html = `<div class="card" style="border-color:var(--red)"><h2 class="warn">LINE の中で開いています</h2>
     <p class="note">このままだと入力が消えたり、PDF が保存できなかったりします。画面の右下（または右上）の「…」や共有ボタンから
     <b>「Safariで開く」</b>（Android は<b>「ブラウザで開く」</b>）を選んでください。</p></div>` + html;
+  if (DATA.endpoint && !passcode()) html += passHTML();
   let day = "";
   DATA.games.forEach(g => {
     if (g.date !== day) { day = g.date; const d = new Date(g.date + "T00:00:00"); html += `<p class="day">${d.getMonth() + 1}.${String(d.getDate()).padStart(2, "0")} ${"SUN MON TUE WED THU FRI SAT".split(" ")[d.getDay()]}</p>`; }
@@ -388,11 +397,8 @@ function gameListHTML() {
     html += `<button class="game-item" data-id="${esc(g.id)}"><span class="gid">${esc(g.id)}</span>
       <span class="vs">${esc(short(g.home))} vs ${esc(short(g.away))}<small>${esc(g.time || "時刻未定")} ${esc(g.round)}${esc(sc)}</small></span>${label}</button>`;
   });
-  if (DATA.endpoint) html += `<div class="card"><h2>サイトへの速報送信</h2>
-    <p class="note">運営から聞いた合言葉を入れてください。入力した得点などが、すぐにサイトに表示されます。</p>
-    <div class="row" style="margin-top:8px"><input class="txt grow" id="pass" type="password" autocomplete="off" value="${esc(passcode())}" placeholder="合言葉">
-    <button class="btn pri" id="pass-save">保存</button></div>
-    ${SYNC.pending.size ? `<p class="warn" style="margin-top:6px">未送信の試合が${SYNC.pending.size}件あります</p>` : ""}</div>`;
+  // 合言葉がまだのときは一覧の上に、入れたあとは一番下に置く（最初に目に入るように）
+  if (DATA.endpoint && passcode()) html += passHTML();
   html += `<div class="card"><h2>別の端末のデータを開く</h2><p class="note">「⑥完了」で保存した結果データ（.json）を読み込むと、この端末で続きを入力できます。</p>
     <input type="file" id="imp" accept=".json,application/json" style="margin-top:8px"></div>`;
   return html;
