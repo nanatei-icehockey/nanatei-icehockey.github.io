@@ -365,9 +365,9 @@ table.data tbody tr:hover { background: var(--off-white); }
 
 .message-grid { display: grid; grid-template-columns: 260px 1fr; gap: 56px; align-items: start; }
 .message-grid.reverse { grid-template-columns: 1fr 260px; }
-.message-photo { position: relative; }
+.message-photo-img { position: relative; }
 .message-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-.message-photo::after {
+.message-photo-img::after {
   content: ""; position: absolute; left: -14px; bottom: -14px;
   width: 96px; height: 96px; border-left: 3px solid var(--gold); border-bottom: 3px solid var(--gold);
 }
@@ -378,6 +378,8 @@ table.data tbody tr:hover { background: var(--off-white); }
   font-size: 13px; color: var(--ink-mid);
 }
 .message-sign strong { display: block; font-size: 16px; color: var(--ink); margin-top: 4px; }
+.message-photo-cap { margin-top: 28px; font-size: 12px; line-height: 1.7; color: var(--ink-mid); }
+.message-photo-cap strong { display: block; font-size: 16px; color: var(--ink); margin-top: 4px; }
 
 /* ------------------------------------------------------------ ギャラリー */
 
@@ -426,7 +428,7 @@ table.data tbody tr:hover { background: var(--off-white); }
   .about-grid { grid-template-columns: 1fr; gap: 32px; }
   .stats-cols { grid-template-columns: 1fr; gap: 40px; }
   .message-grid, .message-grid.reverse { grid-template-columns: 1fr; gap: 32px; }
-  .message-photo { width: 170px; }
+  .message-photo-img { width: 170px; }
   .contact-grid { grid-template-columns: 1fr; }
   .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 150px; }
 }
@@ -615,10 +617,10 @@ a.player-card:hover .player-photo { border-color: var(--navy); }
 
 /* プロデューサー挨拶: 写真を右側に。写真が無い間はテキストだけを表示する */
 .message-grid.reverse .message-photo { order: 2; }
-.message-grid.reverse .message-photo::after { left: auto; right: -14px; border-left: 0; border-right: 3px solid var(--gold); }
+.message-grid.reverse .message-photo-img::after { left: auto; right: -14px; border-left: 0; border-right: 3px solid var(--gold); }
 @media (max-width: 1000px) {
   .message-grid.reverse .message-photo { order: 0; }
-  .message-grid.reverse .message-photo::after { right: auto; left: -14px; border-right: 0; border-left: 3px solid var(--gold); }
+  .message-grid.reverse .message-photo-img::after { right: auto; left: -14px; border-right: 0; border-left: 3px solid var(--gold); }
 }
 .message-photo.is-empty { display: none; }
 .message-grid:has(.message-photo.is-empty) { grid-template-columns: 1fr; }
