@@ -347,7 +347,7 @@ table.data tbody tr:hover { background: var(--off-white); }
 
 /* 顔写真は円形。証明写真の背景が暗くても、四隅が落ちて白地になじむ */
 .stat-face {
-  width: 64px; height: 64px; flex: none; background: var(--off-white);
+  width: 76px; height: 76px; flex: none; background: var(--off-white);
   border-radius: 50%; box-shadow: 0 0 0 1px var(--line);
   display: flex; align-items: center; justify-content: center;
   font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 17px; color: #c4c4bf;
@@ -360,6 +360,13 @@ table.data tbody tr:hover { background: var(--off-white); }
 .stat-univ { font-size: 11px; color: var(--ink-weak); letter-spacing: 0.04em; }
 .stat-value { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 20px; color: var(--navy); }
 .stat-value small { font-size: 10px; font-weight: 600; color: var(--ink-weak); margin-left: 3px; letter-spacing: 0.1em; }
+/* 各部門の1位は顔写真を大きく（縦長の角丸） */
+.stat-row.is-top { padding: 16px 0 18px; }
+.stat-row.is-top .stat-who { gap: 18px; }
+.stat-row.is-top .stat-face { width: 120px; height: 150px; border-radius: 6px; font-size: 28px; }
+.stat-row.is-top .stat-name { font-size: 18px; }
+.stat-row.is-top .stat-value { font-size: 34px; }
+.stat-row.is-top .stat-rank { font-size: 24px; }
 
 /* ------------------------------------------------------------ メッセージ */
 
