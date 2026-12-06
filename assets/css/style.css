@@ -698,8 +698,16 @@ a.player-card:hover .player-photo { border-color: var(--navy); }
 .sponsor-card { border: 1px solid var(--line); background: var(--white); padding: 26px 24px; text-align: center; transition: border-color .2s; }
 .sponsor-card:hover { border-color: var(--navy); }
 .sponsor-card .logo { height: 72px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
-.sponsor-card .logo img { max-height: 100%; max-width: 100%; object-fit: contain; }
+.sponsor-card .logo img { max-height: 100%; max-width: min(100%, 190px); object-fit: contain; }
 .sponsor-card .logo .txt { font-weight: 700; font-size: 17px; color: var(--navy); }
+/* 区分の上位ほど大きく（1: トップ / 2: オフィシャル / 3以降: その他） */
+.sponsor-grid.tier-1 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); }
+.sponsor-grid.tier-1 .sponsor-card { padding: 44px 24px; }
+.sponsor-grid.tier-1 .logo { height: 110px; }
+.sponsor-grid.tier-1 .logo img { width: 320px; max-width: 100%; }
+.sponsor-grid.tier-2 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.sponsor-grid.tier-2 .logo { height: 84px; }
+.sponsor-grid.tier-2 .logo img { width: 210px; max-width: 100%; }
 .sponsor-card .desc { font-size: 12px; color: var(--ink-mid); margin-top: 6px; }
 
 /* ------------------------------------------------------------ 試合詳細 */
