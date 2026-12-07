@@ -329,6 +329,7 @@ table.data tbody tr:hover { background: var(--off-white); }
 /* ------------------------------------------------------------ 個人成績 */
 
 .stats-cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; align-items: start; }
+.stats-cols--2 { grid-template-columns: 1fr 1fr; margin-top: 48px; }
 
 .stat-block h3 {
   font-family: "Montserrat", sans-serif; font-size: 12px; font-weight: 600;
@@ -366,6 +367,9 @@ table.data tbody tr:hover { background: var(--off-white); }
 .stat-row.is-top .stat-face { width: 120px; height: 150px; border-radius: 6px; font-size: 28px; }
 .stat-row.is-top .stat-name { font-size: 18px; }
 .stat-row.is-top .stat-value { font-size: 34px; }
+.stat-block--sv .stat-value { font-size: 17px; white-space: nowrap; }
+.stat-block--sv .stat-row.is-top .stat-value { font-size: 26px; }
+@media (max-width: 600px) { .stat-block--sv .stat-value { font-size: 15px; } .stat-block--sv .stat-row.is-top .stat-value { font-size: 19px; } }
 .stat-row.is-top .stat-rank { font-size: 24px; }
 
 /* ------------------------------------------------------------ メッセージ */
