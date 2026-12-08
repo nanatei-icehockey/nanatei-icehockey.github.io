@@ -955,6 +955,8 @@ a.stat-row:hover .stat-name { color: var(--navy); text-decoration: underline; }
   background: linear-gradient(180deg, rgba(20,33,61,0.25) 0%, rgba(20,33,61,0.10) 35%, rgba(20,33,61,0.92) 100%); }
 .asx-kv-in { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 28px 34px; text-align: center; color: #fff; }
 .asx-emblem--kv { width: 110px; height: auto; filter: drop-shadow(0 10px 24px rgba(0,0,0,0.45)); }
+.asx-logo { display: block; margin: 0 auto; }
+.asx-logo.asx-emblem--kv { width: 200px; }  /* ロゴ画像は細かいので大きめに */
 .asx-kv-title { margin-top: 14px; font-size: 54px; font-weight: 700; line-height: 0.95; letter-spacing: 0.02em; text-shadow: 0 6px 30px rgba(0,0,0,0.5); }
 .asx-kv-sub { margin-top: 12px; font-size: 14px; font-weight: 700; letter-spacing: 0.14em; color: var(--asx-gold); }
 
