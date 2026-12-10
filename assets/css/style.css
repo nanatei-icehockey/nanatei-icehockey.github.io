@@ -406,7 +406,7 @@ table.data tbody tr:hover { background: var(--off-white); }
 
 /* ------------------------------------------------------------ お問い合わせ */
 
-.contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
 .contact-card { background: var(--white); padding: 34px 28px; }
 .contact-card .en-label {
   font-family: "Montserrat", sans-serif; font-size: 10px; font-weight: 600;
