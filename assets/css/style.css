@@ -1059,6 +1059,24 @@ a.stat-row:hover .stat-name { color: var(--navy); text-decoration: underline; }
 .asx-tba { padding: 44px 16px; text-align: center; border: 1px dashed var(--line-strong); color: var(--ink-mid); font-size: 13px; }
 .asx-tba .en { font-size: 18px; font-weight: 700; letter-spacing: 0.3em; color: var(--asx-ink); margin-bottom: 8px; }
 
+/* 当日のユニフォーム番号（名簿と違う選手） */
+.asx-card-univ small.asx-card-uni { display: inline-block; margin-top: 2px; font-size: 10px; letter-spacing: 0.04em; opacity: 1; color: #b3261e; }
+
+/* 最速スケーター決定戦・審判・来賓 */
+.asx-fast-time { margin-top: 6px; font-size: 20px; font-weight: 700; letter-spacing: 0.12em; color: var(--asx-ink); }
+.asx-fast { display: grid; gap: 16px; margin-top: 20px; }
+.asx-fast-box { border: 1px solid var(--line-strong); padding: 16px 18px; background: rgba(255,255,255,0.5); }
+.asx-fast-box h3 { font-size: 15px; font-weight: 700; letter-spacing: 0.08em; color: var(--asx-ink); margin-bottom: 8px; }
+.asx-fast-box ol { margin: 0; padding-left: 1.6em; font-size: 14px; line-height: 2; }
+.asx-fast-univ { display: inline-block; min-width: 5.6em; font-weight: 700; color: var(--asx-ink); }
+.asx-fast-box li.is-tba { color: var(--ink-mid); }
+.asx-fast-note { font-size: 12px; margin-top: 12px; }
+.asx-officials { margin-top: 16px; display: grid; gap: 10px; }
+.asx-officials > div { display: flex; gap: 16px; font-size: 14px; line-height: 1.8; }
+.asx-officials dt { flex: none; width: 3em; font-weight: 700; color: var(--asx-ink); }
+.asx-officials dd { margin: 0; }
+@media (min-width: 760px) { .asx-fast { grid-template-columns: 1fr 1fr; } }
+
 /* 配信 */
 .asx-sec--live { background: var(--asx-ink); color: #fff; border-top: 0; }
 .asx-sec--live .asx-h2 { color: #fff; }
