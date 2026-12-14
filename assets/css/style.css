@@ -1160,3 +1160,10 @@ a.stat-row:hover .stat-name { color: var(--navy); text-decoration: underline; }
 .aw-pin:hover .aw-pin-photo { border-color: var(--gold); }
 .aw-chips { grid-template-columns: repeat(3, 1fr); max-width: 720px; margin: 0 auto; }
 @media (max-width: 560px) { .aw-pin-name { font-size: 11px; } .aw-pin-univ { font-size: 9px; } .aw-chips { grid-template-columns: repeat(3, 1fr); gap: 8px; } .aw-chip { padding: 6px; } .aw-chip-name { font-size: 13px; } .aw-chip-univ { font-size: 10px; } }
+
+/* トップの個人賞：全員を横一列に */
+.aw-row { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+.aw-row .aw-chip { flex: 1 0 118px; scroll-snap-align: start; padding: 8px; }
+.aw-row .aw-chip-label { font-size: 10px; letter-spacing: 0.06em; white-space: nowrap; }
+.aw-row .aw-chip-name { font-size: 14px; white-space: nowrap; }
+.aw-row .aw-chip-univ { font-size: 11px; white-space: nowrap; }
