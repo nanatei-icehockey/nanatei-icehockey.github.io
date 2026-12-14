@@ -1109,3 +1109,39 @@ a.stat-row:hover .stat-name { color: var(--navy); text-decoration: underline; }
   .asx-kv-title { font-size: 46px; }
 }
 @media (prefers-reduced-motion: reduce) { .asx-kv-photo { animation: none; } }
+
+
+/* 個人賞（awards.html と、トップの「個人賞」欄） */
+.aw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(460px, 100%), 1fr)); gap: 20px; }
+.aw-card { display: grid; grid-template-columns: 38% 1fr; gap: 20px; padding: 18px; background: var(--white); border: 1px solid var(--line); }
+.aw-card.is-mvp { border: 2px solid var(--gold); background: #fffaf0; }
+.aw-photo { aspect-ratio: 4 / 5; overflow: hidden; background: var(--off-white); }
+.aw-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.aw-noface { display: flex; align-items: center; justify-content: center; height: 100%; font-size: 40px; font-weight: 700; color: var(--ink-weak); }
+.aw-body { min-width: 0; }
+.aw-label { display: inline-block; padding: 2px 14px; background: var(--navy); color: var(--white); font-size: 12px; font-weight: 700; letter-spacing: 0.14em; line-height: 1.8; }
+.aw-card.is-mvp .aw-label { background: var(--gold); }
+.aw-name { margin: 8px 0 2px; font-size: 24px; font-weight: 700; line-height: 1.4; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.aw-role { display: inline-block; padding: 0 8px; border: 1px solid var(--line-strong); font-size: 11px; font-weight: 700; color: var(--ink-mid); }
+.aw-univ { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
+.aw-univ img { width: 30px; height: 30px; object-fit: contain; flex: none; }
+.aw-meta { margin: 4px 0 10px; font-size: 12px; color: var(--ink-mid); line-height: 1.7; }
+.aw-stats { display: flex; flex-wrap: wrap; gap: 8px; }
+.aw-stats > div { min-width: 70px; padding: 6px 12px; background: var(--off-white); border: 1px solid var(--line); text-align: center; line-height: 1.3; }
+.aw-stats b { display: block; font-size: 24px; font-family: "Montserrat", sans-serif; }
+.aw-stats small { font-size: 12px; }
+.aw-stats span { font-size: 11px; color: var(--ink-mid); }
+.aw-note { margin: 4px 0 8px; font-size: 11px; color: var(--ink-weak); }
+.aw-intro { margin: 8px 0; font-size: 13px; line-height: 1.8; color: var(--ink-mid); }
+.aw-more { display: inline-block; font-size: 12px; font-weight: 700; text-decoration: underline; }
+.aw-foot { margin-top: 24px; font-size: 12px; color: var(--ink-weak); text-align: center; }
+.aw-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.aw-chip { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--line); padding: 10px; text-align: center; transition: box-shadow .2s; }
+.aw-chip:hover { box-shadow: 0 4px 14px rgba(20, 23, 31, 0.12); }
+.aw-chip.is-mvp { border: 2px solid var(--gold); background: #fffaf0; }
+.aw-chip-photo { display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--off-white); }
+.aw-chip-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.aw-chip-label { margin-top: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--gold); }
+.aw-chip-name { font-size: 16px; font-weight: 700; line-height: 1.4; }
+.aw-chip-univ { font-size: 12px; color: var(--ink-mid); }
+@media (max-width: 560px) { .aw-card { grid-template-columns: 1fr; } .aw-photo { max-width: 240px; } .aw-chips { grid-template-columns: repeat(2, 1fr); } }
