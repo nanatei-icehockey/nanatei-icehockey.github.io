@@ -1170,3 +1170,38 @@ a.stat-row:hover .stat-name { color: var(--navy); text-decoration: underline; }
 .aw-row + .aw-row { margin-top: 22px; }
 .aw-row--top { justify-content: center; overflow-x: visible; }
 .aw-row--top .aw-chip { flex: 1 1 0; max-width: 190px; min-width: 96px; }
+
+/* トップの個人賞：賞の名前を大きな帯にして目立たせる */
+.aw-row .aw-chip { padding: 0; overflow: hidden; }
+.aw-row .aw-chip-label { order: -1; display: block; margin: 0; padding: 5px 0; background: var(--navy); color: var(--white); font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-align: center; }
+.aw-row .aw-chip.is-mvp .aw-chip-label { background: var(--gold); color: var(--ink); font-size: 20px; padding: 8px 0; letter-spacing: 0.2em; }
+.aw-row .aw-chip-photo { margin: 8px 8px 0; }
+.aw-row .aw-chip-name { margin-top: 6px; padding: 0 6px; font-size: 16px; }
+.aw-row .aw-chip-univ { padding-bottom: 10px; font-size: 12px; }
+.aw-row--top { gap: 14px; align-items: flex-start; overflow-x: visible; }
+.aw-row--top .aw-chip { flex: 1 1 0; min-width: 92px; max-width: 250px; }
+.aw-row--top .aw-chip-label { font-size: 15px; }
+.aw-row--top .aw-chip.is-mvp { flex: 1.25 1 0; max-width: 310px; border-width: 3px; }
+.aw-row--top .aw-chip.is-mvp .aw-chip-label { font-size: 22px; }
+.aw-row--top .aw-chip.is-mvp .aw-chip-name { font-size: 22px; }
+.aw-row--top .aw-chip-name { font-size: 18px; }
+.aw-row--best { justify-content: center; overflow-x: visible; }
+.aw-row--best .aw-chip { flex: 0 1 170px; min-width: 92px; }
+.aw-row + .aw-row { margin-top: 16px; }
+.aw-row--top + .aw-row--best { margin-top: 30px; }
+@media (max-width: 560px) {
+  .aw-row--top { gap: 8px; }
+  .aw-row .aw-chip-label { font-size: 11px; letter-spacing: 0.06em; }
+  .aw-row .aw-chip.is-mvp .aw-chip-label, .aw-row--top .aw-chip.is-mvp .aw-chip-label { font-size: 15px; letter-spacing: 0.1em; }
+  .aw-row .aw-chip-photo { margin: 5px 5px 0; }
+  .aw-row .aw-chip-name, .aw-row--top .aw-chip-name { font-size: 13px; }
+  .aw-row--top .aw-chip.is-mvp .aw-chip-name { font-size: 15px; }
+  .aw-row .aw-chip-univ { font-size: 10px; }
+  .aw-row--best .aw-chip { flex: 0 1 31%; }
+}
+@media (max-width: 560px) {
+  .aw-row--top .aw-chip, .aw-row--best .aw-chip { min-width: 0; }
+  .aw-row--top .aw-chip { flex: 1 1 0; }
+  .aw-row--top .aw-chip.is-mvp { flex: 1.2 1 0; }
+  .aw-row .aw-chip-name, .aw-row .aw-chip-univ, .aw-row .aw-chip-label { white-space: normal; }
+}
