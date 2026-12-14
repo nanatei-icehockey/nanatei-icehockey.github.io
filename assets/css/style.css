@@ -1256,3 +1256,11 @@ a.stat-row:hover .stat-name { color: var(--navy); text-decoration: underline; }
   .arc-team table.data th:last-child, .arc-team table.data td:last-child { padding-right: 12px; }
   .arc-team-head { font-size: 17px; flex-wrap: wrap; }
 }
+.pp-career { margin-top: 18px; }
+.pp-career table.data td a { color: var(--navy); font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--line); }
+.pp-career-total td { background: var(--off-white); font-weight: 700; color: var(--navy); border-top: 2px solid var(--navy); }
+@media (max-width: 640px) {
+  .pp-career table.data th, .pp-career table.data td { padding: 12px 6px; font-size: 13px; }
+  .pp-career table.data th:first-child, .pp-career table.data td:first-child { padding-left: 12px; white-space: normal; }
+  .pp-career table.data th:last-child, .pp-career table.data td:last-child { padding-right: 12px; }
+}
