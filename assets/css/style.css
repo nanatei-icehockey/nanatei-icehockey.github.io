@@ -1167,3 +1167,6 @@ a.stat-row:hover .stat-name { color: var(--navy); text-decoration: underline; }
 .aw-row .aw-chip-label { font-size: 10px; letter-spacing: 0.06em; white-space: nowrap; }
 .aw-row .aw-chip-name { font-size: 14px; white-space: nowrap; }
 .aw-row .aw-chip-univ { font-size: 11px; white-space: nowrap; }
+.aw-row + .aw-row { margin-top: 22px; }
+.aw-row--top { justify-content: center; overflow-x: visible; }
+.aw-row--top .aw-chip { flex: 1 1 0; max-width: 190px; min-width: 96px; }
