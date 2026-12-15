@@ -1264,3 +1264,29 @@ a.stat-row:hover .stat-name { color: var(--navy); text-decoration: underline; }
   .pp-career table.data th:first-child, .pp-career table.data td:first-child { padding-left: 12px; white-space: normal; }
   .pp-career table.data th:last-child, .pp-career table.data td:last-child { padding-right: 12px; }
 }
+
+/* ---------- 協賛枠（data/sponsor_slots.json で出し分け。build.py が差し込む） ---------- */
+.spb-wrap { background: var(--off-white); padding: 18px 0 22px; border-bottom: 1px solid var(--line); }
+.spb-label, .sps-label { font-size: 12px; color: var(--ink-weak); margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px; }
+.spb-label .en { font-family: Montserrat, sans-serif; font-size: 11px; letter-spacing: .18em; }
+.spb-banner { display: flex; align-items: center; gap: 22px; background: var(--navy); color: #fff; border-radius: 12px; padding: 14px 22px; text-decoration: none; transition: transform .15s, box-shadow .15s; }
+.spb-banner:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.18); }
+.spb-logo { flex: 0 0 auto; width: 200px; height: 68px; background: #fff; border-radius: 8px; padding: 12px 20px; display: flex; align-items: center; justify-content: center; }
+.spb-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.spb-logo .txt { color: var(--navy); font-weight: 700; }
+.spb-copy { flex: 1; font-size: 18px; font-weight: 700; line-height: 1.4; }
+.spb-copy small { display: block; font-size: 12px; font-weight: 400; opacity: .8; }
+.spb-cta { border: 1px solid rgba(255,255,255,.6); border-radius: 20px; padding: 6px 16px; font-size: 13px; white-space: nowrap; }
+.sps-wrap { background: var(--off-white); padding: 40px 0; border-top: 1px solid var(--line); }
+.sps-label a { margin-left: auto; color: var(--ink-mid); font-size: 12px; }
+.sps-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.sps-card { display: flex; flex-direction: column; align-items: center; gap: 6px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 12px; text-decoration: none; transition: border-color .15s, transform .15s; }
+.sps-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+.sps-logo { height: 56px; display: flex; align-items: center; justify-content: center; }
+.sps-logo img { max-width: 180px; max-height: 52px; object-fit: contain; }
+.sps-logo .txt { color: var(--navy); font-weight: 700; }
+.sps-tier { font-size: 11px; letter-spacing: .06em; color: var(--gold); }
+@media (max-width: 700px) {
+  .spb-banner { flex-direction: column; text-align: center; gap: 10px; }
+  .spb-copy { font-size: 16px; }
+}
