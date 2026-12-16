@@ -1213,6 +1213,8 @@ a.stat-row:hover .stat-name { color: var(--navy); text-decoration: underline; }
 .arc-list { display: grid; gap: 18px; }
 .arc-card { display: grid; grid-template-columns: 150px 1fr auto; gap: 28px; align-items: center; padding: 26px 28px; background: var(--white); border: 1px solid var(--line); border-left: 5px solid var(--navy); color: var(--ink); text-decoration: none; transition: transform .15s, box-shadow .15s; }
 .arc-card:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(20, 33, 61, 0.10); }
+.arc-card.arc-cancelled { grid-template-columns: 150px 1fr; background: #f4f5f8; border-left-color: #b8bfcc; color: #6b7385; padding-top: 18px; padding-bottom: 18px; }
+.arc-card.arc-cancelled:hover { transform: none; box-shadow: none; }
 .arc-no { font-weight: 700; font-size: 40px; line-height: 1; color: var(--navy); }
 .arc-no small { display: block; margin-top: 8px; font-family: "Noto Sans JP", sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.2em; color: var(--ink-mid); }
 .arc-title { font-size: 20px; font-weight: 700; color: var(--navy); }
@@ -1244,6 +1246,8 @@ a.stat-row:hover .stat-name { color: var(--navy); text-decoration: underline; }
 .arc-jump a:hover { border-color: var(--navy); }
 .arc-jump .team-logo-sm { width: 24px; height: 24px; }
 .arc-team { margin-bottom: 56px; scroll-margin-top: 90px; }
+.arc-name { display: inline-flex; align-items: center; gap: 10px; }
+.arc-face { width: 40px; height: 40px; flex: none; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px var(--line); background: var(--off-white); }
 .arc-team-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; font-size: 20px; color: var(--navy); }
 .arc-team-head small { margin-left: 6px; font-size: 12px; font-weight: 500; color: var(--ink-mid); }
 .arc-team table.data td a { color: var(--navy); font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--line); }
